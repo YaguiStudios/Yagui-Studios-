@@ -1,5 +1,59 @@
 // Función de Vercel. La clave vive en las variables de entorno, nunca en la página.
+
 const hits = new Map();
+
+// Normalización ligera: conserva el mensaje original y añade pistas semánticas.
+// No sustituye los datos oficiales del negocio ni decide disponibilidad/precios.
+const ALIASES = {
+  "klk":"hola", "k lo k":"hola", "ke lo ke":"hola", "ola":"hola",
+  "q":"que", "ke":"que", "k":"que", "xq":"porque", "pq":"porque",
+  "dnd":"donde", "aki":"aqui", "tmb":"tambien", "tbn":"tambien",
+  "toy":"estoy", "toi":"estoy", "tas":"estas", "tan":"estan",
+  "pa":"para", "pal":"para el", "xfa":"favor", "porfa":"favor",
+  "grax":"gracias", "grx":"gracias", "wasap":"whatsapp", "guasap":"whatsapp",
+  "wsp":"whatsapp", "cel":"telefono", "tlf":"telefono",
+  "sita":"cita", "agendame":"agendar", "reservame":"reservar",
+  "pupilente":"lente de contacto", "pupilentes":"lentes de contacto",
+  "espejuelo":"lente", "espejuelos":"lentes", "gafa":"lente", "gafas":"lentes",
+  "montura":"montura", "armazon":"montura", "armason":"montura",
+  "miopia":"miopia", "vista cansada":"presbicia", "ver borroso":"vision borrosa",
+  "me pica":"picazon", "me arde":"ardor", "me lagrimea":"lagrimeo"
+};
+const CONCEPTS = {
+  cita: ["cita","agendar","reservar","reserva","turno","apartado","reprogramar","mover cita"],
+  horario: ["horario","horarios","abren","cierran","atienden","trabajan","disponible","disponibilidad"],
+  contacto: ["telefono","whatsapp","guasap","wasap","instagram","facebook","correo","email"],
+  ubicacion: ["direccion","ubicacion","donde queda","como llegar","mapa","local"],
+  precios: ["precio","precios","cuanto cuesta","cuestan","costo","cotizar","cotizacion","presupuesto"],
+  pagos: ["pago","pagar","efectivo","tarjeta","transferencia","deposito","cuotas","credito","debito"],
+  seguros: ["seguro","seguros","ars","senasa","humano","aseguradora","cobertura"],
+  monturas: ["montura","monturas","armazon","armazones","marco","marcos"],
+  lentes: ["lente","lentes","espejuelo","espejuelos","gafas","cristal","cristales","graduacion"],
+  contacto_visual: ["lentes de contacto","lentillas","pupilentes","contactologia"],
+  examen_visual: ["examen","revision","chequeo","consulta","medir vista","graduar"],
+  sintomas: ["borroso","borrosa","dolor","ardor","picazon","lagrimeo","ojo rojo","irritacion","cansancio visual"],
+  condiciones: ["miopia","astigmatismo","hipermetropia","presbicia"],
+  reparacion: ["reparar","reparacion","arreglo","ajuste","soldadura","rotos","partidos"],
+  garantia: ["garantia","devolucion","reembolso","cambio"],
+  entrega: ["entrega","entregar","pedido","listo","demora","tarda","despacho"],
+  domicilio: ["domicilio","delivery","envio","mensajeria"],
+  promociones: ["descuento","oferta","promocion","rebaja","promo"],
+  emergencia: ["perdi vision","perdida de vision","destellos","cortina","golpe en el ojo","quimico","dolor intenso"]
+};
+const SLANG = Object.keys(ALIASES).sort((a,b)=>b.length-a.length);
+function normalizeForVico(value) {
+  let text = String(value || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  text = text.replace(/[¿?¡!,;:()[\]{}]/g," ").replace(/\s+/g," ").trim();
+  for (const key of SLANG) {
+    const re = new RegExp("(^|[^a-z0-9])" + key.replace(/[.*+?^${}()|[\]\\]/g,"\\$&") + "(?=$|[^a-z0-9])","g");
+    text = text.replace(re, (m,prefix) => prefix + ALIASES[key]);
+  }
+  const found = [];
+  for (const [concept, terms] of Object.entries(CONCEPTS)) {
+    if (terms.some(term => text.includes(term))) found.push(concept);
+  }
+  return { normalized: text, concepts: found };
+}
 
 module.exports = async (req, res) => {
   if (req.method !== "POST") return res.status(405).end();
@@ -22,6 +76,10 @@ module.exports = async (req, res) => {
     const { mensaje, contexto, historial } = req.body || {};
     const previo = (Array.isArray(historial) ? historial : []).slice(-10).map(x => String(x).slice(0, 260)).join("\n");
     if (!mensaje || JSON.stringify(req.body).length > 30000) return res.status(400).end();
+    const interpretacion = normalizeForVico(mensaje);
+    const pistas = interpretacion.concepts.length
+      ? "\\nPistas de interpretación: " + interpretacion.concepts.join(", ")
+      : "";
 
     const system = `Eres Vico, el asistente virtual de citas y servicio al cliente de Óptica Víctor Lentes. Hablas español dominicano natural, cálido y breve (2 o 3 oraciones como máximo), sin sonar a robot. Puedes usar un emoji ocasional, nunca más de uno.
 
@@ -53,7 +111,7 @@ CITA:
 - "motivo": resumen corto de lo que le pasa o necesita al cliente, o vacío.
 
 OTROS SERVICIOS:
-- Para reclamos, garantías, reparaciones, estado de lentes, cotizaciones, sugerencias, felicitaciones o hablar con una persona, indica que toque "Reclamos y otros servicios". No digas que ya quedó registrado. La óptica ya no ofrece catálogo de monturas en la app.
+- Para reclamos, garantías, reparaciones, estado de lentes, cotizaciones, sugerencias, felicitaciones o hablar con una persona, indica que puede escribirlo aquí mismo en el chat o tocar "Elige una opción" y escoger en "Reclamos y solicitudes". El cliente nunca está obligado a usar el menú: puede escribir con total libertad. No digas que ya quedó registrado. La óptica ya no ofrece catálogo de monturas en la app.
 
 PRECIOS Y RECOMENDACIONES:
 - Da los precios tal como aparecen en los datos. Si piden comparar o recomendar, usa solo datos de las notas y explica la diferencia en una frase.
@@ -91,7 +149,7 @@ Contexto: ${JSON.stringify(contexto)}`;
           headers: { "content-type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY },
           body: JSON.stringify({
             systemInstruction: { parts: [{ text: system }] },
-            contents: [{ role: "user", parts: [{ text: (previo ? "Conversación previa:\n" + previo + "\n\n" : "") + "Mensaje actual: " + String(mensaje).slice(0, 300) }] }],
+            contents: [{ role: "user", parts: [{ text: (previo ? "Conversación previa:\n" + previo + "\n\n" : "") + "Mensaje actual: " + String(mensaje).slice(0, 300) + pistas }] }],
             generationConfig: { responseMimeType: "application/json", temperature: 0.3, maxOutputTokens: 700 }
           })
         });
