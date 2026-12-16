@@ -210,10 +210,10 @@ button:focus-visible,[data-a]:focus-visible{outline:2px solid var(--ac);outline-
 .mi>svg{color:var(--mu)}
 /* Enseñar a Vico */
 .shh{display:flex;gap:12px;align-items:center}.shh .bot{width:46px;height:50px}.shh h3{font-size:20px}
-.stt{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.stt{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .stt div{background:var(--bg);border-radius:14px;padding:9px 2px;text-align:center;display:grid}
 .stt b{font-family:Fraunces,Georgia,serif;font-size:20px}.stt small{color:var(--mu);font-size:11px}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--ac2);padding:4px;border-radius:16px}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--ac2);padding:4px;border-radius:16px}
 .seg button{border:0;background:none;border-radius:12px;padding:9px 2px;font-size:13px;font-weight:600;color:var(--ac);display:flex;gap:6px;align-items:center;justify-content:center;cursor:pointer}
 .seg button.on{background:var(--card);color:var(--tx);box-shadow:0 1px 4px #0002}
 .lbl{font-size:13px;font-weight:700;color:var(--mu)}
@@ -222,6 +222,12 @@ button:focus-visible,[data-a]:focus-visible{outline:2px solid var(--ac);outline-
 .rs{display:grid;gap:3px;background:var(--bg);border-radius:14px;padding:10px 12px;white-space:pre-wrap;font-size:14px}.rs b{font-size:12px;color:var(--ac)}
 #br{gap:8px}
 .pick{width:100%}
+.cons{height:36vh;overflow-y:auto;display:grid;gap:8px;align-content:start;padding:2px}
+.cu,.cv{max-width:88%;padding:9px 12px;border-radius:14px;font-size:14px;white-space:pre-wrap;user-select:text}
+.cu{justify-self:end;background:var(--ac);color:var(--acx)}.cv{justify-self:start;background:var(--bg)}
+.cur2{display:flex;gap:8px;align-items:flex-end}.cur2 textarea{resize:none;flex:1}
+.mimg{display:block;width:100%;max-height:200px;object-fit:cover;border-radius:12px;margin-top:6px}
+.mm{display:flex;gap:6px;align-items:flex-start;background:var(--bg);border-radius:12px;padding:10px;font-size:14px;margin-top:6px;user-select:text}
 @media(prefers-reduced-motion:reduce){#scr,.sheet,.cc,.tkt{animation:none}.sheet,.scrim,.toast{transition:none}}
 </style>
 </head>
@@ -349,7 +355,7 @@ const mi=(a,i,t,s)=>'<button class="mi" data-a="'+a+'"><span class="mic">'+ic(i,
 return'<div class="cv"'+(u.cv?' style="background-image:url('+u.cv+')"':'')+'></div><div style="display:flex;align-items:flex-end;gap:10px"><div class="avw">'+ava(u,86)+'</div><div style="flex:1;min-width:0;padding-bottom:2px"><h3 style="font-size:19px">'+e(u.n)+'</h3><small style="color:var(--mu)">@'+e(u.un)+'</small></div>'+(A?'<span class="tag">'+ic("shield",14)+(u.r=="own"?"Dueño":"Admin")+'</span>':'')+'</div><p class="pt"'+(u.bio?'':' style="color:var(--mu)"')+'>'+e(u.bio||"Aún no tienes descripción.")+'</p>'
 +sec("Mi cuenta",'<div class="menu">'+mi("editpf","edit","Editar perfil","Foto, nombre, usuario y descripción")+mi("tkh","cal","Mis tickets","Historial de tus citas")+'</div>')
 
-+(A?sec("Administración",'<div class="menu">'+mi("botedit","info","Enseñar a Vico","Dirección, horario, teléfono, WhatsApp y datos del negocio")+(u.r=="own"?mi("admins","shield","Administradores","Quién puede gestionar el negocio"):"")+'</div>'):'')
++(A?sec("Administración",'<div class="menu">'+mi("botedit","info","Enseñar a Vico","Dile qué debe saber, con fotos")+(u.r=="own"?mi("admins","shield","Administradores","Quién puede gestionar el negocio"):"")+'</div>'):'')
 +'<button class="btn d" data-a="logout">'+ic("out",20)+'Cerrar sesión</button>'}
 ];
 /* ===== SOLICITUDES ===== */
@@ -417,7 +423,7 @@ function close(){$("sh").className="sheet";$("sc").className="scrim"}
 const inp=(id,ph,v,t)=>'<input id="'+id+'" placeholder="'+ph+'" maxlength="80" value="'+e(v||"")+'"'+(t?' type="'+t+'"':'')+'>';
 const val=id=>($(id)||{value:""}).value.trim();
 function keep(){const n=$("wn"),t=$("wt"),o=$("wo");if(n)W.n=n.value;if(t)W.t=t.value;if(o)W.o=o.value}
-const ADMA=["addsv","savesv","addmn","savemn","delq","newpo","savepo","delpo","addinf","saveinf","avail","agenda","agx","agf","agb","agok","agdone","agdec"];
+const ADMA=["memdel","memedit","conatt","conclr","consend","bottab","botsave","addsv","savesv","addmn","savemn","delq","newpo","savepo","delpo","addinf","saveinf","avail","agenda","agx","agf","agb","agok","agdone","agdec"];
 let CH=null,PK={h:9,m:0,p:0};
 const nz=x=>String(x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
 const hm=(h,m)=>String(h).padStart(2,"0")+":"+String(m).padStart(2,"0");
@@ -516,9 +522,9 @@ function noteAns(raw){
  const STOP="hola quiero quisiera necesito tienen puedo para como cuando donde esta estan cita usted ustedes sobre favor hacen".split(" "),
  ks=x=>{const s=new Set(),z=fix(nz(x)),ws=z.split(/[^a-z0-9ñ]+/).filter(Boolean);ws.forEach((w,i)=>{if(w in SYNW)s.add("~"+SYNW[w]);else if((w.length>3&&!STOP.includes(w))||/\d/.test(w))s.add(w.slice(0,5));if(i<ws.length-1){const phrase=w+" "+ws[i+1];if(phrase in SYNW)s.add("~"+SYNW[phrase])}});return s},
  mine=ks(raw);if(!mine.size)return null;
- let top=0,best=[];
- L.forEach(l=>{const k=ks(l);let n=0;mine.forEach(w=>{if(k.has(w))n+=w[0]=="~"?2:1});if(n>top){top=n;best=[l]}else if(n==top&&n>0)best.push(l)});
- return top?{text:best.slice(0,2).join("\n"),strong:top>=2}:null}
+ let top=0,best=[],bi=[];
+ L.forEach((l,ix)=>{const k=ks(l);let n=0;mine.forEach(w=>{if(k.has(w))n+=w[0]=="~"?2:1});if(n>top){top=n;best=[l];bi=[ix]}else if(n==top&&n>0){best.push(l);bi.push(ix)}});
+ return top?{text:best.slice(0,2).join("\n"),strong:top>=2,i:bi}:null}
 
 function faq(raw){
  const t=fix(nz(raw)),I=D.inf||{},o=[],has=x=>x.test(t),nd="Ese dato no lo tengo publicado. Confírmalo con la óptica"+(I.tel?" al "+I.tel:"")+".";
@@ -603,7 +609,7 @@ function vctx(){
  return{hoy:dk(addd(0)),horaActual:hm(now.getHours(),now.getMinutes()),diaSemana:DNL[now.getDay()],
   preguntaActual:CH?CH.q:"",ultimaPregunta:lg.length?String(lg[lg.length-1][1]).replace(/\d[\d\s()-]{5,}\d/g,"[número]").slice(-400):"",
   cita:{servicio:W.s,fecha:W.d,hora:W.h,motivo:W.o},
-  notasDelDueno:bot.slice(0,2000),notas:bot.split("\n").map(s=>s.trim()).filter(Boolean).slice(0,40),
+  notasDelDueno:bot.slice(0,4000),notas:bot.split("\n").map(s=>s.trim()).filter(Boolean).slice(0,80),
   diasCerrados:cr,direccion:I.dir,telefono:I.tel,whatsapp:I.wa,horarioPublicado:I.hor,descripcionNegocio:String(I.des||"").slice(0,300),
   calendario:cal,diasConCupo:nextDays().map(k=>({fecha:k,horas:rTxt(k)}))}}
 
@@ -618,28 +624,56 @@ async function callVico(mensaje,historial,contexto){
 function smart(raw){
  return callVico(raw,CH.log.slice(-11,-1).map(x=>(x[0]?"Cliente: ":"Vico: ")+(W.n?x[1].split(W.n).join("[nombre]"):x[1]).replace(/\d[\d\s()-]{5,}\d/g,"[número]").slice(0,260)),vctx())}
 
-let BTAB="d";
+let BTAB="e",CON=[],PEND=[],MC={},CONDR="";
 const infRead=()=>$("bi_dir")?{dir:val("bi_dir"),hor:val("bi_hor"),tel:val("bi_tel"),wa:val("bi_wa"),des:val("bi_des")}:{};
+const memGet=()=>{const I=D.inf||(D.inf={});if(!Array.isArray(I.mem))I.mem=String(I.bot||"").split("\n").map(x=>x.trim()).filter(Boolean).map((l,i)=>{const k=l.indexOf(":"),ok=k>2&&k<=22;return{i:"m"+Date.now()+i,t:ok?l.slice(0,k).trim():"General",x:ok?l.slice(k+1).trim():l,m:[]}});return I.mem};
+const memSave=()=>{D.inf.bot=memGet().map(m=>m.t+": "+m.x.replace(/\s*\n\s*/g," ")).join("\n").slice(0,4000);sv()};
+const medH=l=>(l||[]).map(m=>m.k=="i"?'<img class="mimg" data-mid="'+e(m.id)+'" alt="Foto">':m.k=="v"?'<video class="mimg" controls playsinline preload="metadata" src="'+e(m.u)+'"></video>':'').join("");
+function hyd(){document.querySelectorAll("img[data-mid]").forEach(im=>{if(im.getAttribute("src"))return;const id=im.dataset.mid;if(MC[id])return void(im.src=MC[id]);DB.doc("config/"+id).get().then(x=>{if(x.exists){MC[id]=x.data().d;im.src=MC[id]}}).catch(()=>{})})}
+function medFor(txt){try{const n=noteAns(txt);if(!n||!n.strong)return null;const m=memGet()[n.i[0]];return m&&m.m&&m.m.length?m.m:null}catch(er){return null}}
+async function upVid(f){if(!window.__st){await new Promise((ok,no)=>{const x=document.createElement("script");x.src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js";x.onload=ok;x.onerror=no;document.head.appendChild(x)});window.__st=firebase.storage()}
+ const r=window.__st.ref("vico/"+Date.now()+".mp4");await r.put(f);return r.getDownloadURL()}
+function conH(){return'<div class="cons" id="cons">'+(CON.length?CON.map(c=>'<div class="'+(c[0]?'cu':'cv')+'">'+e(c[1])+(c[2]||'')+'</div>').join(''):'<div class="nt">Háblale como a una persona y él lo entiende y lo guarda. Ej.: “Los sábados cerramos a las 2”, “Si preguntan por seguro, aceptamos ARS Humano” o “Olvida lo de la promoción”. Puedes adjuntar fotos. Para un video, pega su enlace en el mensaje.</div>')+'</div>'
+ +(PEND.length?'<div class="nt">'+ic("link",14)+' '+PEND.length+' adjunto(s) listo(s) <button class="chip" style="flex:none;padding:2px 10px" data-a="conclr">Quitar</button></div>':'')
+ +'<div class="cur2"><button class="btn g" style="width:46px;flex:none;padding:11px 0" data-a="conatt" aria-label="Adjuntar foto">'+ic("plus",18)+'</button><textarea id="cti" rows="2" maxlength="800" placeholder="Dile a Vico qué debe saber…">'+e(CONDR)+'</textarea><button class="btn" style="width:auto" data-a="consend">Enviar</button></div><input type="file" id="cf" data-f="cm" accept="image/*" multiple hidden>'}
+function memH(){const L=memGet();if(!L.length)return'<div class="empty">'+ic("info",44)+'<div>Vico aún no sabe nada. Enséñale en la pestaña Enseñar.</div></div>';
+ const g={};L.forEach(m=>(g[m.t]=g[m.t]||[]).push(m));
+ return Object.keys(g).sort().map(t=>'<div class="lbl">'+e(t)+'</div>'+g[t].map(m=>'<div class="mm"><div style="flex:1;min-width:0">'+e(m.x)+medH(m.m)+'</div><button class="hb2" data-a="memedit" data-v="'+e(m.i)+'" aria-label="Editar">'+ic("edit",18)+'</button><button class="hb2" data-a="memdel" data-v="'+e(m.i)+'" aria-label="Olvidar">'+ic("trash",18)+'</button></div>').join('')).join('')}
 function botSheet(msg,t){
  if(t)BTAB=t;
- const I=D.inf||{},cr=Object.entries(I.cr||{}).filter(x=>x[0]>=dk(addd(0))).sort(),
-  nt=String(I.bot||"").split("\n").map(s=>s.trim()).filter(Boolean),
-  falta=[["dir","la dirección"],["tel","el teléfono"],["hor","el horario"]].filter(x=>!I[x[0]]).map(x=>x[1]),
+ const I=D.inf||{},L=memGet(),nm=L.reduce((n,m)=>n+(m.m||[]).length,0),
   S=(n,l)=>'<div><b>'+n+'</b><small>'+l+'</small></div>',
   T=(k,i,l)=>'<button class="'+(BTAB==k?"on":"")+'" data-a="bottab" data-v="'+k+'">'+ic(i,16)+l+'</button>';
  let p="";
- if(BTAB=="d")p='<div class="nt">Escribe un dato por línea, empezando por una palabra clave y dos puntos. Ejemplo: “Seguro: aceptamos ARS Humano”. Los clientes pueden ver estos datos, así que no pongas nada privado. Vico los usa para responder y mostrar los botones de mapa, llamada y WhatsApp.</div>'
-  +'<div class="lbl">Datos del negocio</div>'+[["Dirección","bi_dir","Calle, número, ciudad",I.dir,"",80],["Horario de atención","bi_hor","Ej.: Lunes a viernes, 9:00 a 6:00",I.hor,"",80],["Teléfono","bi_tel","809 000 0000",I.tel,"tel",80],["WhatsApp (si es distinto)","bi_wa","809 000 0000",I.wa,"tel",80],["Descripción","bi_des","Una frase sobre la óptica",I.des,"",300]].map(f=>'<label class="ff"><span>'+f[0]+'</span>'+inp(f[1],f[2],f[3],f[4]).replace('maxlength="80"','maxlength="'+f[5]+'"')+'</label>').join("")
-  +'<div class="lbl">Añadir un tema</div><div class="chips wr">'+["Seguro","Pago","Garantía","Entrega","Parqueo","Domicilio","Promoción","Requisitos"].map(x=>'<button class="chip" data-a="botadd" data-v="'+x+'">+ '+x+'</button>').join("")+'</div>'
-  +'<div class="lbl">Datos de Vico</div><textarea id="bt" rows="7" maxlength="2000" placeholder="Seguro: aceptamos ARS Humano&#10;Pago: efectivo y tarjeta&#10;Garantía: 6 meses en lentes">'+e(I.bot||"")+'</textarea>'
-  
-  +'<button class="btn" data-a="botsave">Guardar datos</button>';
- else p='<div class="nt">Pregunta como si fueras un cliente y mira qué respondería Vico con los datos que le diste.</div><input id="bq" maxlength="200" placeholder="Ej.: ¿Trabajan el 25 de diciembre?"><button class="btn" data-a="bottest">Probar</button><div id="br" style="display:none"></div>';
- sheet('<div class="shh">'+bot("")+'<div><h3>Enseñar a Vico</h3><div class="nt"><i class="dot'+(aiOn()?'':' off')+'"></i>'+(aiOn()?'IA activa':'IA en pausa unos minutos: Vico usa su motor local')+'</div></div></div>'
- +'<div class="stt">'+S(nt.length,"Datos")+'</div>'
+ if(BTAB=="e")p=conH();
+ else if(BTAB=="m")p=memH();
+ else if(BTAB=="d")p='<div class="nt">Los clientes ven estos datos y Vico los usa para mostrar los botones de mapa, llamada y WhatsApp.</div>'+[["Dirección","bi_dir","Calle, número, ciudad",I.dir,"",80],["Horario de atención","bi_hor","Ej.: Lunes a viernes, 9:00 a 6:00",I.hor,"",80],["Teléfono","bi_tel","809 000 0000",I.tel,"tel",80],["WhatsApp (si es distinto)","bi_wa","809 000 0000",I.wa,"tel",80],["Descripción","bi_des","Una frase sobre la óptica",I.des,"",300]].map(f=>'<label class="ff"><span>'+f[0]+'</span>'+inp(f[1],f[2],f[3],f[4]).replace('maxlength="80"','maxlength="'+f[5]+'"')+'</label>').join("")+'<button class="btn" data-a="botsave">Guardar datos</button>';
+ else p='<div class="nt">Pregunta como si fueras un cliente y mira qué respondería Vico con lo que le enseñaste.</div><input id="bq" maxlength="200" placeholder="Ej.: ¿Trabajan el 25 de diciembre?"><button class="btn" data-a="bottest">Probar</button><div id="br" style="display:none"></div>';
+ sheet('<div class="shh">'+bot("")+'<div><h3>Consola de Vico</h3><div class="nt"><i class="dot'+(aiOn()?'':' off')+'"></i>'+(aiOn()?'IA activa':'IA en pausa: guarda tus indicaciones tal cual')+'</div></div></div>'
+ +'<div class="stt">'+S(L.length,"Recuerdos")+S(nm,"Fotos")+S(new Set(L.map(m=>m.t)).size,"Temas")+'</div>'
  +(msg?'<div class="okb">'+ic("ok",16)+e(msg)+'</div>':'')
- +'<div class="seg">'+T("d","edit","Datos")+T("t","info","Probar")+'</div>'+p
- +'<button class="btn g" data-a="close">Cerrar</button>')}
+ +'<div class="seg">'+T("e","edit","Enseñar")+T("m","info","Memoria")+T("d","pin","Negocio")+T("t","ok","Probar")+'</div>'+p
+ +'<button class="btn g" data-a="close">Cerrar</button>');
+ setTimeout(()=>{const c=$("cons");if(c)c.scrollTop=c.scrollHeight;hyd()},0)}
+document.addEventListener("input",ev=>{if(ev.target.id=="cti")CONDR=ev.target.value});
+async function conSend(){
+ const t=val("cti");if(!t&&!PEND.length)return;
+ const pend=PEND;PEND=[];CONDR="";
+ CON.push([1,t||"(adjuntos)",pend.map(x=>x.k=="i"?'<img class="mimg" src="'+x.th+'">':'<div>🎬 '+e(x.n)+'</div>').join("")]);CON.push([0,"Pensando…"]);botSheet();
+ let j=null;
+ if(aiOn()){try{const r=await fetch("/api/vico",{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+await A.currentUser.getIdToken()},body:JSON.stringify({modo:"ensenar",mensaje:t,memorias:memGet().map(m=>({id:m.i,tema:m.t,texto:m.x})),imagenes:pend.filter(x=>x.k=="i").slice(0,2).map(x=>x.th.split(",")[1])})});if(r.ok)j=await r.json();else AIOFF=Date.now()+60000}catch(er){AIOFF=Date.now()+60000}}
+ CON.pop();
+ let ops=j&&Array.isArray(j.memorias)?j.memorias:null,msg=j&&j.respuesta;
+ if(!ops){ops=t?[{accion:"agregar",tema:"General",texto:t.slice(0,400)}]:[];msg="La IA está en pausa, así que guardé tu indicación tal cual."}
+ const L=memGet(),sum=[];let tgt=null;
+ ops.forEach((o,n)=>{const x=String(o.texto||"").replace(/\s*\n\s*/g," ").slice(0,400),tm=String(o.tema||"General").slice(0,22),m=L.find(y=>y.i==o.id);
+  if(o.accion=="borrar"&&m){L.splice(L.indexOf(m),1);(m.m||[]).forEach(q=>q.id&&DB.doc("config/"+q.id).delete().catch(()=>{}));sum.push("Olvidó: "+m.t)}
+  else if(o.accion=="editar"&&m&&x){m.t=tm;m.x=x;tgt=tgt||m;sum.push("Actualizó: "+tm)}
+  else if(x){const y={i:"m"+Date.now()+n,t:tm,x,m:[],at:Date.now()};L.push(y);tgt=tgt||y;sum.push("Guardó: "+tm)}});
+ if(pend.length&&tgt){for(const x of pend){try{if(x.k=="i"){const id="vm"+Date.now()+Math.floor(Math.random()*999);await DB.doc("config/"+id).set({d:x.d,at:Date.now()});tgt.m.push({k:"i",id})}else{toast("Subiendo video…");tgt.m.push({k:"v",u:await upVid(x.f)})}}catch(er){console.error(er);toast(x.k=="i"?"No se pudo guardar la foto (revisa las reglas de Firestore)":"Para videos activa Firebase Storage o pega un enlace en tu mensaje")}}}
+ else if(pend.length)msg=(msg||"")+" Los adjuntos no se guardaron porque no los asocié a ningún recuerdo: dime a qué tema pertenecen.";
+ memSave();
+ CON.push([0,msg||"Listo.",sum.length?'<div style="margin-top:6px;font-size:12px;opacity:.75">'+e(sum.join(" · "))+'</div>':""]);botSheet()}
 
 function apply(j){
  if(j.urgente)return "Eso puede ser urgente. No esperes a la cita: ve ahora a emergencias o a un oftalmólogo.";
@@ -665,7 +699,7 @@ function say(txt,label,typed){
   const so=soChat(txt);if(so){c.busy=0;c.log.push([0,so]);return render()}
   let a;if(D.cita){LU=0;a=faq(txt)||WAIT()}else a=think(txt);
   if(!local&&LU&&aiOn()){const j=await smart(txt);if(CH!==c)return;if(j&&(j.respuesta||j.servicio||j.fecha||j.hora||j.motivo||(j.cambiar||[]).length||j.urgente||j.reiniciar)){c.fail=0;a=apply(j)}}
-  c.busy=0;c.log.push([0,a]);c.talk=Date.now()+1800;if(tab==0)render()},550)}
+  c.busy=0;c.log.push([0,a,null,medFor(txt)]);c.talk=Date.now()+1800;if(tab==0)render()},550)}
 
 function chatSave(){
  if(!CH||D.cita)return;
@@ -727,8 +761,8 @@ function chatH(){
  if(!CH){CH={log:[],ok:{},q:"",dr:"",busy:0,talk:Date.now()+1800};CH.log.push([0,D.cita?WAIT():"¡Hola"+(W.n?", "+W.n.split(" ")[0]:"")+"! Soy Vico. Te ayudo con citas, reclamos y más.\n\nNo necesitas elegir una opción del menú: puedes escribirme con libertad aquí en el chat, como en una conversación normal. Si prefieres, toca “Elige una opción”.\n\n"+ask()])}
  const c=CH,had=document.activeElement&&document.activeElement.id=="ci",mode=c.busy?"think":Date.now()<c.talk?"talk":"";
  setTimeout(()=>{const l=$("cg"),i=$("ci");if(l){const b=l.querySelectorAll(".mb");const last=b[b.length-1];l.scrollTop=c.q=="h"&&!c.busy&&last?last.offsetTop-l.offsetTop:l.scrollHeight}if(had&&i)i.focus()},0);
- setTimeout(()=>{const s=document.querySelector(".bot.talk");if(s&&Date.now()>=c.talk)s.classList.remove("talk")},1900);
- return '<div class="bh">'+bot(mode)+'<div><b>Vico</b><small>'+(c.busy?"Pensando…":"Asistente de la óptica")+'</small></div></div><div id="cg" class="fill" aria-live="polite">'+c.log.map((x,i)=>'<div class="'+(x[0]?"mu":"mb")+'">'+(x[0]?e(x[1]):rich(x[1],i&&c.log[i-1][0]?c.log[i-1][1]:"",W.t))+(x[2]?'<a class="btn" style="text-decoration:none" target="_blank" href="'+x[2]+'">Abrir WhatsApp</a>':'')+'</div>').join("")+news()+(c.busy?'':D.cita?'<div class="chips"><button class="chip" data-a="cancel">Cancelar cita</button></div>':chatOpts())+'</div><div class="cur"><input id="ci" placeholder="Escribe lo que necesites…" maxlength="200" autocomplete="off" value="'+e(c.dr)+'"><button class="btn g" data-a="ch_send">Enviar</button></div>'}
+ setTimeout(hyd,0);setTimeout(()=>{const s=document.querySelector(".bot.talk");if(s&&Date.now()>=c.talk)s.classList.remove("talk")},1900);
+ return '<div class="bh">'+bot(mode)+'<div><b>Vico</b><small>'+(c.busy?"Pensando…":"Asistente de la óptica")+'</small></div></div><div id="cg" class="fill" aria-live="polite">'+c.log.map((x,i)=>'<div class="'+(x[0]?"mu":"mb")+'">'+(x[0]?e(x[1]):rich(x[1],i&&c.log[i-1][0]?c.log[i-1][1]:"",W.t))+(x[2]?'<a class="btn" style="text-decoration:none" target="_blank" href="'+x[2]+'">Abrir WhatsApp</a>':'')+(x[3]?medH(x[3]):'')+'</div>').join("")+news()+(c.busy?'':D.cita?'<div class="chips"><button class="chip" data-a="cancel">Cancelar cita</button></div>':chatOpts())+'</div><div class="cur"><input id="ci" placeholder="Escribe lo que necesites…" maxlength="200" autocomplete="off" value="'+e(c.dr)+'"><button class="btn g" data-a="ch_send">Enviar</button></div>'}
 
 document.addEventListener("input",ev=>{if(ev.target.id=="ci"&&CH)CH.dr=ev.target.value});
 document.addEventListener("keydown",ev=>{if(ev.target.id=="ci"&&ev.key=="Enter")act("ch_send")});
@@ -747,10 +781,14 @@ function act(a,v){
  else if(a=="close")close();
  else if(a=="rmim"){CUR.im.splice(+v,1);pv()}
  else if(a=="addinf"){const I=D.inf;const lf=(t,id,ph,v,ty)=>'<label class="ff"><span>'+t+'</span>'+inp(id,ph,v,ty)+'</label>';sheet('<h3 style="font-size:18px">Información del negocio</h3><div class="nt">Los clientes ven estos datos en su perfil y Vico los usa para responder.</div>'+lf("Dirección","g0","Calle, número, ciudad",I.dir)+lf("Horario de atención","g1","Ej.: Lunes a viernes, 9:00 a 6:00",I.hor)+lf("Teléfono","g2","809 000 0000",I.tel,"tel")+lf("Descripción","g3","Una frase sobre la óptica",I.des)+'<button class="btn" data-a="saveinf">Guardar</button><button class="btn g" data-a="close">Cancelar</button>')}
- else if(a=="botedit"){BTAB="d";botSheet()}
- else if(a=="bottab"){const x=$("bt");if(x){D.inf={...D.inf,bot:x.value.trim(),...infRead()};sv();toast("Datos guardados")}botSheet("",v)}
- else if(a=="botadd"){const x=$("bt");if(!x)return;const s=x.value.replace(/\s+$/,"");x.value=(s?s+"\n":"")+v+": ";x.focus()}
- else if(a=="botsave"){const t=$("bt").value.trim(),n=t.split("\n").filter(x=>x.trim()).length;D.inf={...D.inf,bot:t,...infRead()};sv();toast(n?"Vico aprendió "+n+" dato"+(n==1?"":"s"):"Vico ya no tiene datos tuyos");botSheet(n?"Listo: Vico aprendió "+n+" dato"+(n==1?"":"s")+" y ya puede responder con ellos":"Guardado. Los datos del negocio ya están al día")}
+ else if(a=="botedit"){BTAB="e";botSheet()}
+ else if(a=="bottab"){if($("bi_dir")){D.inf={...D.inf,...infRead()};sv()}botSheet("",v)}
+ else if(a=="botsave"){D.inf={...D.inf,...infRead()};sv();botSheet("Datos del negocio guardados")}
+ else if(a=="conatt"){CONDR=val("cti");$("cf").click()}
+ else if(a=="conclr"){CONDR=val("cti");PEND=[];botSheet()}
+ else if(a=="consend")conSend();
+ else if(a=="memedit"){const m=memGet().find(x=>x.i==v);if(m){CONDR="Cambia lo de “"+m.t+"”: ";botSheet("","e");setTimeout(()=>{const x=$("cti");if(x){x.focus();x.setSelectionRange(x.value.length,x.value.length)}},50)}}
+ else if(a=="memdel"){const L=memGet(),m=L.find(x=>x.i==v);if(m){L.splice(L.indexOf(m),1);(m.m||[]).forEach(q=>q.id&&DB.doc("config/"+q.id).delete().catch(()=>{}));memSave();botSheet("Vico olvidó “"+m.t+"”")}}
  else if(a=="bottest"){const q=$("bq").value.trim(),o=$("br");if(!q)return toast("Escribe una pregunta");const lo=faq(q)||"No tengo una respuesta publicada: le pediría reformular y seguiría con la cita.",rb=(t,x)=>'<div class="rs"><b>'+t+'</b><span>'+e(x)+'</span></div>';o.style.display="grid";o.innerHTML=rb("Sin IA (motor local)",lo)+rb("Con IA","pensando…");callVico(q,[],vctx()).then(j=>{o.innerHTML=rb("Sin IA (motor local)",lo)+rb("Con IA",j&&j.respuesta?j.respuesta:"No respondió ahora. Si falla con un cliente, recibe la respuesta del motor local.")})}
  else if(a=="saveinf"){D.inf={...D.inf,dir:val("g0"),hor:val("g1"),tel:val("g2"),des:val("g3")};sv();close();toast("Información guardada");render()}
  else if(a=="opcal"){keep();CMODE="c";CS=W.d||"";let b=W.d?new Date(W.d+"T12:00:00"):addd(0);if(!W.d)for(let i=0;i<=90;i++){const d=addd(i);if(slots(dk(d)).length){b=d;break}}CM={y:b.getFullYear(),m:b.getMonth()};calH()}
@@ -950,6 +988,7 @@ function calH(){const y=CM.y,m=CM.m,f=new Date(y,m,1).getDay(),n=new Date(y,m+1,
 document.addEventListener("change",async ev=>{const t=ev.target,f=t.dataset&&t.dataset.f;if(!f)return;const fs=[...t.files];t.value="";if(!fs.length)return;
  if(f=="im"&&CUR){for(const x of fs){if(CUR.im.length>=CUR.max){toast("Máximo "+CUR.max+" fotos");break}try{CUR.im.push(await upl(await shrink(x,900,.72)))}catch(er){toast("Imagen no válida")}}pv()}
  else if(f=="av"||f=="cv"){try{EP[f]=await upl(await shrink(fs[0],f=="av"?256:900,.75));toast((f=="av"?"Foto de perfil":"Portada")+" lista, toca Guardar")}catch(er){toast("Imagen no válida")}}
+ else if(f=="cm"){for(const x of fs){if(PEND.length>=4){toast("Máximo 4 adjuntos");break}try{if(/^video\//.test(x.type)){toast("Los videos no están activados: pega el enlace en tu mensaje");continue}else PEND.push({k:"i",d:await shrink(x,900,.72),th:await shrink(x,384,.6)})}catch(er){toast("Archivo no válido")}}botSheet()}
  else if(f=="vd"&&CUR){const x=fs[0];if(x.size>40e6)return toast("Video muy grande (máx. 40 MB)");const k="v"+Date.now();try{toast("Subiendo video...");const r=ST.ref("m/"+ME.uid+"/"+k+".mp4");await r.put(x);CUR.vd=await r.getDownloadURL();CUR.vn=x.name.slice(0,18);pv()}catch(er){toast("No se pudo guardar el video")}}
 });
 $("au").addEventListener("keydown",ev=>{if(ev.key=="Enter")submit()});
