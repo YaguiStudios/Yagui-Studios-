@@ -221,6 +221,7 @@ button:focus-visible,[data-a]:focus-visible{outline:2px solid var(--ac);outline-
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:6px}.dot.off{background:#b8860b}
 .rs{display:grid;gap:3px;background:var(--bg);border-radius:14px;padding:10px 12px;white-space:pre-wrap;font-size:14px}.rs b{font-size:12px;color:var(--ac)}
 #br{gap:8px}
+.pick{width:100%}
 @media(prefers-reduced-motion:reduce){#scr,.sheet,.cc,.tkt{animation:none}.sheet,.scrim,.toast{transition:none}}
 </style>
 </head>
@@ -243,6 +244,7 @@ const e=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">
 const P={home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',gl:'<circle cx="6.5" cy="13" r="4"/><circle cx="17.5" cy="13" r="4"/><path d="M10.5 13c1-1.2 2-1.2 3 0"/>',ct:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',tool:'<path d="M14 6a4 4 0 0 0 5 5l-9 9a2.1 2.1 0 0 1-3-3l9-9a4 4 0 0 0-2-2z"/>',kid:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',heart:'<path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',pin:'<path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',clk:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',ph:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',ok:'<path d="M5 12l5 5 9-10"/>',l:'<path d="M15 5l-7 7 7 7"/>',r:'<path d="M9 5l7 7-7 7"/>',plus:'<path d="M12 5v14M5 12h14"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>'};
 Object.assign(P,{news:'<path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5"/>',cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',vid:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/>',link:'<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',crown:'<path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/>',gem:'<path d="M6 4h12l4 5-10 12L2 9z"/><path d="M2 9h20M9 4l3 5 3-5M12 9v12"/>',seed:'<path d="M12 21v-9M12 12C12 7 8 5 4 5c0 4 3 7 8 7zM12 14c0-4 3-6 8-6 0 4-3 7-8 6z"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>'});
 P.moon='<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>';
+P.menu='<path d="M4 7h16M4 12h16M4 17h16"/>';P.chev='<path d="M6 9l6 6 6-6"/>';
 const ic=(n,s=22,f)=>'<svg class="i" width="'+s+'" height="'+s+'" viewBox="0 0 24 24"'+(f?' style="fill:currentColor"':'')+'>'+P[n]+'</svg>';
 const TABS=[["cal","Vico"],["kid","Perfil"]];
 const TT=["Vico","Mi perfil"]; 
@@ -355,7 +357,7 @@ const TIP={rec:"Reclamo",gar:"Garantía o reparación",ped:"Estado de mis lentes
 const EST=["Recibido","En revisión","En preparación","Listo para retirar","Resuelto"];
 let SOI="";
 const soBtn=(a,t,v,c)=>'<button class="btn'+(c?" "+c:"")+'" data-a="'+a+'" data-v="'+(v||"")+'">'+t+'</button>';
-function soMenu(){sheet('<h3 style="font-size:18px">¿En qué te ayudo?</h3>'+Object.keys(TIP).slice(0,7).map(k=>soBtn("so_new",TIP[k],k,"g")).join("")+soBtn("so_mine","Mis solicitudes")+soBtn("so_care","Cuidado de mis lentes","","g")+soBtn("close","Cerrar","","g"))}
+function soMenu(){pickMenu()}
 function soForm(k,txt){SOI="";sheet('<h3 style="font-size:18px">'+TIP[k]+'</h3><textarea id="sot" rows="4" maxlength="600" placeholder="Cuéntame los detalles">'+e(txt||"")+'</textarea>'+(k=="rec"||k=="gar"?'<label class="btn g">Agregar foto<input type="file" accept="image/*" id="sof" style="display:none"></label><div class="nt" id="son"></div>':'')+soBtn("so_send","Enviar",k)+soBtn("close","Cancelar","","g"))}
 function soAdd(k,txt,x){const id=Date.now();D.so.unshift(Object.assign({id,k,tx:txt,st:0,e:ME.e,n:ME.n,t:ME.ph||"",r:""},x));sv();return id}
 function soCard(x){const a=isAdm();return'<div class="menu" style="padding:12px;text-align:left"><b>'+TIP[x.k]+(x.k=="cal"?" "+"★".repeat(x.q):"")+'</b><div class="nt">SO-'+String(x.id).slice(-5)+' · '+EST[x.st]+(a?' · '+e(x.n)+' '+e(x.t):'')+'</div><div>'+e(x.tx)+'</div>'+(x.img?'<img src="'+e(x.img)+'" style="max-width:100%;border-radius:10px">':'')+(x.r?'<div class="nt">Respuesta: '+e(x.r)+'</div>':'')+(a?soBtn("so_edit","Responder",x.id,"g"):'')+'</div>'}
@@ -375,7 +377,7 @@ function soBar(){
  if(mine.some(x=>x.st==3))n.push("Tus lentes están listos para retirar");
  if(done&&!c&&Date.now()-cDate(done)>335*864e5)n.push("Ya toca tu chequeo anual");
  const rate=done&&!mine.some(x=>x.ci==done.c)?'<div class="nt">¿Cómo fue tu última visita?</div><div class="chips">'+[1,2,3,4,5].map(i=>'<button class="chip" data-a="so_star" data-v="'+i+'|'+done.c+'">'+i+' ★</button>').join("")+'</div>':'';
- n.length;return '<button class="btn g" data-a="tkh">Mis tickets</button>'+n.map(x=>'<div class="okb">'+e(x)+'</div>').join("")+rate+soBtn("so_menu","Reclamos y otros servicios","","g")}
+ n.length;return '<button class="btn g" data-a="tkh">Mis tickets</button>'+n.map(x=>'<div class="okb">'+e(x)+'</div>').join("")+rate}
 /* Peticiones escritas en el chat */
 function soChat(raw){const t=nz(raw),f=(k,m)=>{setTimeout(()=>soForm(k,raw),50);return m};
  if(/(cancel|cambi|reprogram|mover).*cita|consultar (mi )?cita|cuando es mi cita/.test(t)){const c=D.cita;if(!c)return /cancel|cambi|reprogram|mover|cuando/.test(t)?"No tienes una cita activa. Si quieres, agendamos una.":null;
@@ -474,18 +476,45 @@ function setTime(h){
  return "Las "+h12(h)+": atendemos de 7:00 AM a 7:00 PM."+(n.length?" Lo más cercano es: "+n.map(h12).join(", ")+".":" Prueba otro día.")}
 
 /* Motor local de Vico: entiende preguntas sin IA */
-const SL={q:"que",k:"que",ke:"que",xq:"porque",pq:"porque",dnd:"donde",tmb:"tambien",tbn:"tambien",kiero:"quiero",qiero:"quiero",kisiera:"quisiera",sita:"cita",ola:"hola",tlf:"telefono",tel:"telefono",cel:"telefono",wasap:"whatsapp",ws:"whatsapp",pa:"para",ta:"esta",toy:"estoy",klk:"hola",bn:"bien",grax:"gracias",info:"informacion",finde:"fin de semana",cto:"cuanto",hrs:"horas",hr:"hora",porfa:"favor",xfa:"favor",plis:"favor"};
-const VOC="hola gracias quiero quisiera necesito agendar reservar cita horario horarios trabajan abren cierran atienden abierto precio precios cuanto cuarto cuesta cobran donde direccion ubicados ubicacion llegar telefono whatsapp numero servicio servicios lentes espejuelos contacto examen vista consulta seguro tarjeta efectivo transferencia cuotas descuento oferta demora tarda duracion entregan garantia reparan arreglan ninos manana tarde noche lunes martes miercoles jueves viernes sabado domingo disponible disponibles turno parqueo informacion semana domicilio promocion pagar estacionamiento requisitos persona cancelar cambiar disponibilidad llevar traer receta documentos".split(" ");
+const SL={q:"que",k:"que",ke:"que",xq:"porque",pq:"porque",dnd:"donde",tmb:"tambien",tbn:"tambien",tb:"tambien",kiero:"quiero",qiero:"quiero",kisiera:"quisiera",sita:"cita",cita:"cita",ola:"hola",holi:"hola",buenas:"hola",tlf:"telefono",tel:"telefono",cel:"telefono",celu:"telefono",wasap:"whatsapp",guasap:"whatsapp",wsp:"whatsapp",ws:"whatsapp",pa:"para",pal:"para el",palante:"adelante",ta:"esta",toy:"estoy",toi:"estoy",tas:"estas",tan:"estan",klk:"hola",kloq:"hola",kehay:"que hay",bn:"bien",bie:"bien",grax:"gracias",grx:"gracias",thx:"gracias",xfa:"favor",xfi:"favor",porfa:"favor",porfis:"favor",plis:"favor",pls:"favor",info:"informacion",finde:"fin de semana",cto:"cuanto",cuanto:"cuanto",cuantoes:"cuanto es",hrs:"horas",hr:"hora",manana:"manana",tmr:"mañana",tarde:"tarde",noche:"noche",d:"de",m:"me",mi:"mi",n:"no",s:"si",sip:"si",nop:"no",oki:"ok",oka:"ok",dale:"dale",reserv:"reservar",agend:"agendar",qro:"quiero",necito:"necesito",nesecito:"necesito",kiero:"quiero",tienen:"tienen",paq:"para que",xq:"porque",pq:"porque",dnd:"donde",aki:"aqui",aki:"aqui",alla:"alla",aki:"aqui"};
+const VOC="hola buenas gracias quiero quisiera necesito agendar reservar reservarme apartar cita citas turno turnos horario horarios trabajan abren cierran atienden abierto abierta abiertos precio precios cuanto cuesta cuestan cobran cobro donde direccion ubicados ubicacion llegar telefono telefonos whatsapp wasap guasap numero servicio servicios lentes espejuelos montura monturas armazon contacto pupilentes lentillas examen examenes chequeo revision vista visual ojos ojo vision ver veo borroso borrosa miopia astigmatismo hipermetropia presbicia seguro seguros aseguradora cobertura tarjeta efectivo transferencia cuotas descuento oferta demora tarda duracion entregan entrega garantia reparan arreglan ninos ninas manana tarde noche lunes martes miercoles jueves viernes sabado domingo disponible disponibles libre libres ocupado ocupada turno parqueo informacion semana domicilio promocion pagar estacionamiento requisitos persona cancelar cambiar mover reprogramar disponibilidad llevar traer receta documentos limpieza limpiar reparar arreglo ajuste graduacion graduado graduada aumento medida medidas cristales cristal fotocromatico antirreflejo polarizado sol proteccion pantalla dolor ardor picazon lagrimeo irritacion emergencia urgente ubicacion mapa direccion redes instagram facebook correo factura recibo pago deposito deposito transferencia transferencia".split(" ");
 const dist=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!=b[j-1]));p=c}return p[b.length]};
 const fix=t=>t.replace(/([a-jm-qs-z])\1+/g,"$1").replace(/[a-zñ]+/g,w=>{if(SL[w])return SL[w];w=w.replace(/^k(?=[uoa])/,"c");if(w.length<5||VOC.includes(w))return w;return VOC.find(v=>v[0]==w[0]&&Math.abs(v.length-w.length)<2&&dist(w,v)<=(w.length>7?2:1))||w});
 /* Notas del dueño: coincidencia con sinónimos (funciona sin IA) */
-const SYN=[["seguro","seguros","ars","aseguradora","cobertura","senasa","humano","universal","mapfre","asegurado","aseguranza"],["pago","pagos","pagar","efectivo","tarjeta","transferencia","cuotas","credito","debito","financiamiento","abono","abonar"],["garantia","devolucion","devuelven","reembolso"],["entrega","entregan","demora","demoran","tarda","tardan","despacho"],["domicilio","delivery","envio","envios","enviar"],["parqueo","estacionamiento","parking","parquear"],["nino","ninos","menor","menores","bebe","edad"],["reparacion","reparan","arreglo","arreglan","ajuste","ajustar","soldadura"],["descuento","descuentos","oferta","ofertas","promocion","promociones","promo","rebaja"],["pupilentes","lentillas"],["receta","requisito","requisitos","documento","documentos","cedula"],["feriado","feriados","vacaciones","cierre","cerrado","cerrados","festivo"],["limpieza","limpiar","mantenimiento"],["antirreflejo","antireflejante","fotocromatico","transition","transitions","polarizado"],["whatsapp","instagram","redes","facebook"]];
+const SYN=[
+ ["seguro","seguros","ars","aseguradora","cobertura","senasa","humano","universal","mapfre","asegurado","aseguranza","plan medico","seguro medico"],
+ ["pago","pagos","pagar","efectivo","tarjeta","transferencia","cuotas","credito","debito","financiamiento","abono","abonar","deposito","metodo de pago"],
+ ["garantia","devolucion","devuelven","reembolso","cambio","cambios"],
+ ["entrega","entregan","demora","demoran","tarda","tardan","despacho","listo","listos","pedido","orden"],
+ ["domicilio","delivery","envio","envios","enviar","mensajeria"],
+ ["parqueo","estacionamiento","parking","parquear","vehiculo"],
+ ["nino","ninos","menor","menores","bebe","edad","infantil","pediatrico"],
+ ["reparacion","reparan","arreglo","arreglan","ajuste","ajustar","soldadura","rotos","partidos","danados"],
+ ["descuento","descuentos","oferta","ofertas","promocion","promociones","promo","rebaja","especial"],
+ ["pupilentes","lentillas","lentes de contacto","contactologia"],
+ ["receta","requisito","requisitos","documento","documentos","cedula","orden medica"],
+ ["feriado","feriados","vacaciones","cierre","cerrado","cerrados","festivo","no trabajan"],
+ ["limpieza","limpiar","mantenimiento","lavar","sucio"],
+ ["antirreflejo","antireflejante","fotocromatico","transition","transitions","polarizado","blue block","filtro azul","proteccion uv"],
+ ["whatsapp","instagram","redes","facebook","correo","email","pagina web"],
+ ["cita","citas","reservar","reserva","agendar","agenda","turno","turnito","apartado"],
+ ["precio","precios","cuanto","cuesta","costar","cotizacion","cotizar","presupuesto","valor"],
+ ["examen","revision","chequeo","consulta","medir","graduar","graduacion","evaluacion visual"],
+ ["montura","monturas","armazon","armazones","marco","marcos","ver modelos"],
+ ["lentes","espejuelos","gafas","anteojos","cristales","cristal","micas"],
+ ["miopia","astigmatismo","hipermetropia","presbicia","vista cansada","vision borrosa"],
+ ["dolor","ardor","picazon","lagrimeo","irritacion","molestia","ojo rojo"],
+ ["ubicacion","direccion","donde queda","como llegar","mapa","localizacion"],
+ ["horario","horarios","abren","cierran","atienden","trabajan","abierto","disponibilidad"],
+ ["cancelar","cancelacion","reprogramar","mover cita","cambiar cita","anular"],
+ ["urgente","emergencia","perdi vision","destellos","cortina","golpe en el ojo","quimico"]
+];
 const SYNW=Object.create(null);SYN.forEach((g,i)=>g.forEach(w=>SYNW[fix(nz(w))]=i));
 let LU=0,AIOFF=0;const aiOn=()=>Date.now()>=AIOFF;
 function noteAns(raw){
  const L=String((D.inf||{}).bot||"").split("\n").map(s=>s.trim()).filter(Boolean);if(!L.length)return null;
  const STOP="hola quiero quisiera necesito tienen puedo para como cuando donde esta estan cita usted ustedes sobre favor hacen".split(" "),
- ks=x=>{const s=new Set();fix(nz(x)).split(/[^a-z0-9ñ]+/).filter(Boolean).forEach(w=>{if(w in SYNW)s.add("~"+SYNW[w]);else if((w.length>3&&!STOP.includes(w))||/\d/.test(w))s.add(w.slice(0,5))});return s},
+ ks=x=>{const s=new Set(),z=fix(nz(x)),ws=z.split(/[^a-z0-9ñ]+/).filter(Boolean);ws.forEach((w,i)=>{if(w in SYNW)s.add("~"+SYNW[w]);else if((w.length>3&&!STOP.includes(w))||/\d/.test(w))s.add(w.slice(0,5));if(i<ws.length-1){const phrase=w+" "+ws[i+1];if(phrase in SYNW)s.add("~"+SYNW[phrase])}});return s},
  mine=ks(raw);if(!mine.size)return null;
  let top=0,best=[];
  L.forEach(l=>{const k=ks(l);let n=0;mine.forEach(w=>{if(k.has(w))n+=w[0]=="~"?2:1});if(n>top){top=n;best=[l]}else if(n==top&&n>0)best.push(l)});
@@ -657,19 +686,36 @@ const pkSet=v=>{const x=mm(v),h=Math.floor(x/60);PK={h:h%12||12,m:x%60,p:h>=12?1
 function noteChips(c){
  const s=new Set();String((D.inf||{}).bot||"").split("\n").forEach(l=>{const k=l.indexOf(":");if(k>2){const b=l.slice(0,k).trim();if(b.length<=22)s.add(b)}});
  return[...s].slice(0,3).map(b=>c(b,"¿"+b+"?")).join("")}
+/* ===== Selector propio de la app, organizado por apartados ===== */
+const PKI={"Chequeo visual":["eye","Agenda un examen de la vista"],"Lentes graduados":["gl","Agenda para lentes con tu graduación"],"Lentes de contacto":["ct","Agenda para lentes de contacto"],"Reparación o ajuste":["tool","Agenda para arreglar o ajustar tus lentes"],"Limpieza y mantenimiento":["sun","Agenda una limpieza de tus lentes"]};
+const PKS={rec:["info","Cuéntanos qué salió mal"],gar:["tool","Registra un caso con tus lentes"],ped:["gl","Consulta si ya están listos"],cot:["news","Pide el precio de unos lentes"],sug:["edit","Dinos cómo mejorar"],fel:["heart","Comparte lo que te gustó"],per:["ph","Pide que la óptica te contacte"]};
+let PKL=[];
+const pickBtn=()=>'<button class="fld pick" data-a="opmenu" aria-haspopup="dialog">'+ic("menu",20)+'<span>Elige una opción…</span>'+ic("chev",18)+'</button><div class="nt">Es opcional: también puedes escribirme directamente en el chat.</div>';
+function pickMenu(){
+ const q=CH?CH.q:"",A=isAdm(),G=[],sx=(i,t,s,o)=>({i,t,s,o}),sy=(v,l)=>({t:"say",v,l:l||v});
+ if(q=="s"&&!D.cita)G.push(["Citas y servicios",SVC.map(x=>sx(PKI[x[1]][0],x[1],PKI[x[1]][1],sy(x[1])))]);
+ if(!A)G.push(["Reclamos y solicitudes",Object.keys(PKS).map(k=>sx(PKS[k][0],TIP[k],PKS[k][1],{t:"so",v:k}))]);
+ const inf=[sx("gem","Ver monturas","Te llevo a WhatsApp",sy("Ver monturas")),sx("pin","¿Dónde están?","Dirección y mapa",sy("¿Dónde están?")),sx("clk","Horario de atención","Cuándo atendemos",sy("¿Qué horario tienen?")),sx("ph","Teléfono y WhatsApp","Cómo contactarnos",sy("¿Cuál es su teléfono o WhatsApp?","Teléfono y WhatsApp"))];
+ noteTopics().forEach(b=>inf.push(sx("info",b,"Dato de la óptica",sy("¿"+b+"?",b))));
+ G.push(["Información",inf]);
+ if(!A){const n=D.so.filter(x=>x.e==ME.e&&x.k!="cal").length;
+  G.push(["Seguimiento y ayuda",[sx("news","Mis solicitudes",n?n+" registrada"+(n>1?"s":""):"Aquí verás el estado de tus casos",{t:"act",v:"so_mine"}),sx("heart","Cuidado de mis lentes","Consejos para limpiarlos y guardarlos",{t:"act",v:"so_care"})]])}
+ PKL=[];
+ const mi=x=>{PKL.push(x.o);return'<button class="mi" data-a="pk" data-v="'+(PKL.length-1)+'"><span class="mic">'+ic(x.i,20)+'</span><span class="mt"><b>'+e(x.t)+'</b><small>'+e(x.s)+'</small></span>'+ic("r",18)+'</button>'};
+ sheet('<h3 style="font-size:18px">¿En qué te ayudo?</h3><div class="okb">'+ic("info",16)+'<span>Elegir aquí es opcional. Puedes cerrar este menú y escribirme con libertad en el chat.</span></div>'
+  +G.map(g=>'<section class="sec"><h4>'+g[0]+'</h4><div class="menu">'+g[1].map(mi).join("")+'</div></section>').join("")
+  +'<button class="btn g" data-a="close">Cerrar</button>')}
+function pickGo(v){const x=PKL[+v];if(!x)return;
+ if(x.t=="say"){close();say(x.v,x.l)}else if(x.t=="so")soAct("so_new",x.v);else soAct(x.v)}
 function chatOpts(){
  const x=chatOpts0(),I=D.inf||{},tl=String(I.tel||"").replace(/[^\d+]/g,"");
- return x+(CH&&CH.fail>0&&tl.replace(/\D/g,"").length>=7?'<div class="chips"><a class="chip" style="text-decoration:none" href="tel:'+e(tl)+'">📞 Llamar a la óptica</a></div>':"")}
+ return x+(CH&&CH.q!="s"?'<div class="chips"><button class="chip" data-a="opmenu">Otras opciones</button></div>':"")+(CH&&CH.fail>0&&tl.replace(/\D/g,"").length>=7?'<div class="chips"><a class="chip" style="text-decoration:none" href="tel:'+e(tl)+'">📞 Llamar a la óptica</a></div>':"")}
 function noteTopics(){
  const s=new Set(),sk=/ubicacion|direccion|contacto|whatsapp|telefono|horario|monturas/;String((D.inf||{}).bot||"").split("\n").forEach(l=>{const k=l.indexOf(":");if(k>2){const b=l.slice(0,k).trim();if(b.length<=22&&!sk.test(nz(b)))s.add(b)}});
  return[...s]}
 function chatOpts0(){
- const c=(l,v)=>'<button class="chip" data-a="ch_say" data-v="'+e(v||l)+'">'+e(l)+'</button>',w=x=>'<div class="chips">'+x+'</div>',q=CH.q,
-  op=(l,v)=>'<option value="'+e(v||l)+'">'+e(l)+'</option>',og=(t,x)=>x?'<optgroup label="'+t+'">'+x+'</optgroup>':"";
- if(q=="s")return '<select id="chsel" class="pick" aria-label="Elige una opción"><option value="">Elige una opción…</option>'
-  +og("Citas y servicios",SVC.map(x=>op(x[1])).join(""))
-  +og("Información",op("Ver monturas")+op("¿Dónde están?")+op("¿Qué horario tienen?")+op("Teléfono y WhatsApp","¿Cuál es su teléfono o WhatsApp?")+noteTopics().map(b=>op(b,"¿"+b+"?")).join(""))
-  +'</select>';
+ const c=(l,v)=>'<button class="chip" data-a="ch_say" data-v="'+e(v||l)+'">'+e(l)+'</button>',w=x=>'<div class="chips">'+x+'</div>',q=CH.q;
+ if(q=="s")return pickBtn();
  if(q=="d")return anyOpen()?'<button class="btn" data-a="opcal">'+ic("cal",18)+'Elegir fecha en el calendario</button>':'<div class="nt">Aún no hay horarios publicados. Vuelve más tarde.</div>';
  if(q=="h")return pkH()+'<button class="btn" data-a="ch_time">Usar esta hora</button>'+w(c("Cambiar día"));
  if(q=="t"&&W.t)return w(c("Sí")+c("No, otro número","No"));
@@ -678,14 +724,13 @@ function chatOpts0(){
  return ""}
 
 function chatH(){
- if(!CH){CH={log:[],ok:{},q:"",dr:"",busy:0,talk:Date.now()+1800};CH.log.push([0,D.cita?WAIT():"¡Hola"+(W.n?", "+W.n.split(" ")[0]:"")+"! Soy Vico. Te ayudo con citas, reclamos y más.\n\n"+ask()])}
+ if(!CH){CH={log:[],ok:{},q:"",dr:"",busy:0,talk:Date.now()+1800};CH.log.push([0,D.cita?WAIT():"¡Hola"+(W.n?", "+W.n.split(" ")[0]:"")+"! Soy Vico. Te ayudo con citas, reclamos y más.\n\nNo necesitas elegir una opción del menú: puedes escribirme con libertad aquí en el chat, como en una conversación normal. Si prefieres, toca “Elige una opción”.\n\n"+ask()])}
  const c=CH,had=document.activeElement&&document.activeElement.id=="ci",mode=c.busy?"think":Date.now()<c.talk?"talk":"";
  setTimeout(()=>{const l=$("cg"),i=$("ci");if(l){const b=l.querySelectorAll(".mb");const last=b[b.length-1];l.scrollTop=c.q=="h"&&!c.busy&&last?last.offsetTop-l.offsetTop:l.scrollHeight}if(had&&i)i.focus()},0);
  setTimeout(()=>{const s=document.querySelector(".bot.talk");if(s&&Date.now()>=c.talk)s.classList.remove("talk")},1900);
- return '<div class="bh">'+bot(mode)+'<div><b>Vico</b><small>'+(c.busy?"Pensando…":"Asistente de la óptica")+'</small></div></div><div id="cg" class="fill" aria-live="polite">'+c.log.map((x,i)=>'<div class="'+(x[0]?"mu":"mb")+'">'+(x[0]?e(x[1]):rich(x[1],i&&c.log[i-1][0]?c.log[i-1][1]:"",W.t))+(x[2]?'<a class="btn" style="text-decoration:none" target="_blank" href="'+x[2]+'">Abrir WhatsApp</a>':'')+'</div>').join("")+news()+(c.busy?'':D.cita?'<div class="chips"><button class="chip" data-a="cancel">Cancelar cita</button></div>':chatOpts())+'</div><div class="cur"><input id="ci" placeholder="Escribe tu respuesta" maxlength="200" autocomplete="off" value="'+e(c.dr)+'"><button class="btn g" data-a="ch_send">Enviar</button></div>'}
+ return '<div class="bh">'+bot(mode)+'<div><b>Vico</b><small>'+(c.busy?"Pensando…":"Asistente de la óptica")+'</small></div></div><div id="cg" class="fill" aria-live="polite">'+c.log.map((x,i)=>'<div class="'+(x[0]?"mu":"mb")+'">'+(x[0]?e(x[1]):rich(x[1],i&&c.log[i-1][0]?c.log[i-1][1]:"",W.t))+(x[2]?'<a class="btn" style="text-decoration:none" target="_blank" href="'+x[2]+'">Abrir WhatsApp</a>':'')+'</div>').join("")+news()+(c.busy?'':D.cita?'<div class="chips"><button class="chip" data-a="cancel">Cancelar cita</button></div>':chatOpts())+'</div><div class="cur"><input id="ci" placeholder="Escribe lo que necesites…" maxlength="200" autocomplete="off" value="'+e(c.dr)+'"><button class="btn g" data-a="ch_send">Enviar</button></div>'}
 
 document.addEventListener("input",ev=>{if(ev.target.id=="ci"&&CH)CH.dr=ev.target.value});
-document.addEventListener("change",ev=>{const t=ev.target;if(t.id=="chsel"&&t.value&&CH){const o=t.options[t.selectedIndex];say(t.value,o.text)}});
 document.addEventListener("keydown",ev=>{if(ev.target.id=="ci"&&ev.key=="Enter")act("ch_send")});
 function chAct(a,v){
  if(a=="ch_pk"){const [k,n]=v.split("|");if(k=="s"){const x=(mm(pkVal())+ +n+1440)%1440;pkSet(hm(Math.floor(x/60),x%60))}else PK[k]=+n;$("tpk").outerHTML=pkH();return}
@@ -694,6 +739,7 @@ function chAct(a,v){
  if(a=="ch_time"){const h=pkVal(),n=mm(h);return say("a las "+h12(h).replace(" ",n<720?" am ":" pm "),h12(h))}
  const x=($("ci")&&$("ci").value||"").trim();if(x)say(x,"",true)}
 function act(a,v){
+ if(a=="opmenu")return pickMenu();if(a=="pk")return pickGo(v);
  if(a.startsWith("so_"))return soAct(a,v);
   if(a.startsWith("ch_"))return chAct(a,v);
  if(ADMA.includes(a)&&!isAdm())return;
