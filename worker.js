@@ -122,7 +122,7 @@ export class Datos extends DurableObject {
     }
 
     const r = await this.env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast", {messages:[
-      {role:"system", content:"Eres Vico, asistente de Victor Lentes. Responde breve, en español. No diagnostiques. Sobre horarios, precios, dirección, redes sociales, pagos y ofertas usa solo los DATOS DE LA ÓPTICA; si el dato no está, di que la óptica todavía no lo ha publicado.\nDATOS DE LA ÓPTICA:\n" + (info.join("\n") || "(ninguno)")},
+      {role:"system", content:"Eres Vico, asistente de Victor Lentes. Responde breve, en español. No diagnostiques. Si la pregunta se puede responder con los DATOS DE LA ÓPTICA, respóndela con ellos. Para horarios, precios, dirección, redes sociales, pagos y ofertas usa solo esos datos; si el dato no está, di que la óptica todavía no lo ha publicado.\nDATOS DE LA ÓPTICA:\n" + (info.join("\n") || "(ninguno)")},
       {role:"user", content:texto}
     ]});
     return {respuesta:r.response};
