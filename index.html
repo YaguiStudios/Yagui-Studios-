@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Victor Lentes</title>
+<meta name="claude:search" content="Red social de la óptica Victor Lentes con publicaciones de texto e imágenes, un bot para agendar citas y perfil editable. Diseño verde claro y blanco. Datos guardados en Firebase; solo el dueño y los administradores publican.">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--v:#3ecf80;--vt:#137a45;--s:#f1f4f2;--c:#fff;--t:#0f1713;--g:#6d7a73;--l:#e8ece9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--vt:#5fdd98;--s:#1b211e;--c:#0b0f0d;--t:#edf3ef;--g:#93a099;--l:#222a26}}
+:root[data-theme="dark"]{color-scheme:dark;--vt:#5fdd98;--s:#1b211e;--c:#0b0f0d;--t:#edf3ef;--g:#93a099;--l:#222a26}
+*{box-sizing:border-box}body{margin:0;background:var(--c);color:var(--t);font:15px/1.45 Outfit,system-ui,sans-serif;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
+header,main{max-width:560px;margin:auto}header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--c);display:flex;align-items:center;gap:8px;padding:10px 16px;font-size:1.25rem;font-weight:700;letter-spacing:-.03em;border-bottom:1px solid var(--l)}header svg{width:26px;height:26px;color:var(--vt)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--c);z-index:6}
+main{padding-bottom:80px}small{color:var(--g);font-size:.82rem}h2{margin:0;font-size:1.25rem;line-height:1.2}p{margin:8px 0}
+.card{padding:14px 16px;border-bottom:1px solid var(--l)}.head{display:flex;gap:10px;align-items:center}.head b{line-height:1.2}
+.av{width:38px;height:38px;flex:none;border-radius:50%;background:var(--v) center/cover;color:#06351d;display:grid;place-items:center;font-weight:700}
+button,.file,summary{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:500 .9rem Outfit,system-ui,sans-serif;border:0;border-radius:10px;background:var(--s);color:var(--t);min-height:36px;padding:7px 14px;cursor:pointer}
+button:active,.file:active,summary:active{opacity:.6}button.go,button.on{background:var(--v);color:#06351d;font-weight:700}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.bar .file,.bar button:not(.go){background:none;color:var(--g);padding:7px 0}#pub .bar{padding-left:48px}#pub .go{border-radius:99px;padding:6px 18px}
+button.like.on{color:var(--vt)}button.like.on .ic{fill:currentColor}
+input,textarea{width:100%;font:inherit;color:var(--t);background:var(--s);border:0;border-radius:10px;padding:11px 12px}textarea{resize:none;min-height:72px}
+#txt{background:none;min-height:38px;padding:8px 0;field-sizing:content;outline:0}
+article img{display:block;width:calc(100% + 32px);margin:8px -16px 0}
+.hid{position:absolute;opacity:0;width:1px!important;height:1px}label:has(:focus-visible),:focus-visible{outline:2px solid var(--vt);outline-offset:2px}
+.port{position:relative;margin:-14px -16px 0}.cover{height:130px;background:var(--s) center/cover}
+.cam{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:99px;background:#0009;color:#fff;font-size:.78rem;cursor:pointer}.cam .ic{width:15px;height:15px}
+.big{width:84px;height:84px;margin:-42px 0 8px;border:4px solid var(--c);position:relative;font-size:1.8rem;cursor:pointer}.foto i{position:absolute;right:-4px;bottom:-2px;width:28px;height:28px;border-radius:50%;background:var(--v);border:2px solid var(--c);display:grid;place-items:center}.foto i .ic{width:14px;height:14px}
+.stats{display:flex;gap:18px;margin-top:8px;color:var(--g)}.stats b{color:var(--t);margin-right:4px}
+details.card{border:0;padding-top:0}summary{display:flex;width:100%;list-style:none}summary::-webkit-details-marker{display:none}label{display:block;margin:14px 0 4px;font-weight:500}.cam,.file,.foto{margin-top:0}label.cam,label.file,label.foto{margin-bottom:0}label.foto{margin:-42px 0 8px}#per .go{width:100%;margin-top:14px}
+.card:has(.msg){border:0;display:flex;flex-direction:column;min-height:60vh;justify-content:flex-end}.bot{margin-bottom:auto;padding-bottom:14px}
+.msg{max-width:82%;align-self:flex-start;background:var(--s);padding:9px 13px;border-radius:18px;margin:2px 0}.msg.yo{align-self:flex-end;background:var(--v);color:#06351d}
+.ops{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:12px}.ops button{border-radius:99px;background:none;border:1px solid var(--v);color:var(--vt)}
+#tel{display:flex;gap:8px;margin-top:12px}.cita{display:flex;justify-content:space-between;align-items:center;gap:10px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;background:var(--c);border-top:1px solid var(--l);padding:4px 0 calc(4px + env(safe-area-inset-bottom,0px))}
+nav a{flex:1;max-width:140px;text-align:center;text-decoration:none;color:var(--g);font-size:.7rem;padding:5px}nav svg{display:block;width:23px;height:23px;margin:0 auto 2px}nav a.on{color:var(--t);font-weight:700}nav a.on svg{color:var(--vt);stroke-width:2.4}nav a:focus{outline:0;background:var(--s)}nav a:focus:not(:focus-visible){background:none}
+.pasos{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;list-style:none;padding:0;margin:14px 0}.pasos li{border-top:4px solid var(--l);border-radius:2px;padding-top:5px;font-size:.75rem;color:var(--g)}.pasos .hecho{border-color:var(--v)}.pasos .act{border-color:var(--v);color:var(--t);font-weight:700}
+.msg{width:fit-content;margin-bottom:12px}
+.serv{display:flex;width:100%;justify-content:space-between;text-align:left;border:1px solid var(--l);background:none;border-radius:16px;padding:14px;margin-bottom:8px}.serv small{display:block}.serv em{font-style:normal;color:var(--vt);white-space:nowrap}
+.dias{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.dias button{flex-direction:column;gap:0;border-radius:14px;padding:8px}.dias b{font-size:1.3rem}
+h4{margin:10px 0 6px;font-weight:500;color:var(--g)}.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}button:disabled{opacity:.35;text-decoration:line-through;cursor:default}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0 0 12px;padding:14px;border:1px solid var(--l);border-radius:16px}dt{color:var(--g)}dd{margin:0;text-align:right;font-weight:700}
+#res input{margin-bottom:8px}#res .go{width:100%}.err{color:#c0392b;margin:0 0 6px}.volver{display:flex;margin:12px auto 0;background:none;color:var(--g)}
+.cita{justify-content:flex-start;margin-top:12px}.cita button{margin-left:auto}.fch{width:48px;flex:none;text-align:center;border-radius:12px;background:var(--s);padding:5px 0;font-size:.72rem}.fch b{display:block;font-size:1.15rem}
+.card:has(.msg){min-height:0;justify-content:flex-start}
+.chat{display:flex;flex-direction:column;padding:12px 14px 70px}.chat .head{margin-bottom:12px}.chat .msg{white-space:pre-line;margin:3px 0}
+.chat .ops{margin-top:10px}.puntos{display:flex;gap:4px;padding:14px}.puntos i{width:7px;height:7px;border-radius:50%;background:var(--g);animation:p 1s infinite}.puntos i:nth-child(2){animation-delay:.15s}.puntos i:nth-child(3){animation-delay:.3s}@keyframes p{50%{opacity:.25;transform:translateY(-3px)}}
+#chat{position:fixed;left:0;right:0;bottom:calc(57px + env(safe-area-inset-bottom,0px));max-width:560px;margin:auto;display:flex;gap:8px;padding:8px 12px;background:var(--c)}#chat input{border-radius:99px}#chat button{border-radius:50%;width:42px;height:42px;padding:0;flex:none}
+.tk{background:#fffdf4;color:#14201a;border-radius:14px;margin:8px 0;max-width:340px;border:2px solid #137a45}.tk h3{margin:0;padding:10px 14px;background:#137a45;color:#fff;font-size:1rem;border-radius:11px 11px 0 0}.tk .num{font:700 2rem ui-monospace,monospace;text-align:center;padding:8px;border-bottom:2px dashed #137a45}.tk p{margin:4px 14px}.tk .est{font-weight:700;text-align:center;padding:6px;margin:8px 14px;border-radius:8px;background:#ffe9a8}.tk .aprobada{background:#c4f2d8}.tk .rechazada,.tk .cancelada{background:#f8d0cc}.tk div.ac{display:flex;gap:8px;padding:6px 14px 12px}.tk div.ac button{flex:1;background:#e4eee8;color:#14201a}.tk div.ac button.go{background:#3ecf80}
+</style></head><body>
+<header><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="14" r="4"/><circle cx="18" cy="14" r="4"/><path d="M10 13q2-2 4 0M2 14l2-7M22 14l-2-7"/></svg>Victor Lentes</header><main id="m"></main>
+<nav><a href="#inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Inicio</a><a href="#citas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Citas</a><a href="#perfil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-8 15-8 16 0"/></svg>Perfil</a></nav>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import{getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import{getDatabase,ref,get,set,push,remove,update,onValue,query,orderByChild,limitToLast,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+const fb=initializeApp({apiKey:"AIzaSyCXGQcaT6wKuCh9aFfKZY9nP-0vlUwMSWc",authDomain:"victor-lentes.firebaseapp.com",databaseURL:"https://victor-lentes-default-rtdb.firebaseio.com",projectId:"victor-lentes",storageBucket:"victor-lentes.firebasestorage.app",messagingSenderId:"1000064519848",appId:"1:1000064519848:web:f616a73397a6a4ad50fc9d"});
+const auth=getAuth(fb),db=getDatabase(fb),DOM='@victorlentes.app';
+let POSTS=[],LIKES={},reg=false;
+const m=document.getElementById('m');
+const I=p=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>`;
+const CAM=I('M3 8h4l2-3h6l2 3h4v12H3zM12 10a3.5 3.5 0 100 7 3.5 3.5 0 000-7'),COR=I('M12 20C-4 10 6-1 12 7c6-8 16 3 0 13z'),BAS=I('M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let D={nom:'Tu nombre',user:'usuario',bio:'',foto:'',portada:'',cambio:0,posts:[{id:1,optica:1,txt:'¡Bienvenidos a Victor Lentes! Aquí encontrarás novedades y consejos para cuidar tu vista.',like:false}],citas:[]};
+try{D=Object.assign(D,JSON.parse(localStorage.getItem('vl3')))}catch(e){}
+let aviso='',paso=0,cita={},error='';
+const save=()=>{try{localStorage.setItem('vl3',JSON.stringify(D))}catch(e){aviso='No hay espacio para guardar. Elimina publicaciones con imágenes.'}};
+const bg=u=>u?`style="background-image:url('${u}')"`:'';
+const av=o=>o?'<span class="av">VL</span>':`<span class="av" ${bg(D.foto)}>${D.foto?'':esc(D.nom[0]||'?')}</span>`;
+const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const SERV=[['Examen visual','Revisión de tu graduación','30 min'],['Lentes de contacto','Adaptación y orientación','45 min'],['Ajuste o reparación','Monturas flojas o dañadas','15 min']];
+const fecha=(d,o)=>new Date(d+'T12:00').toLocaleDateString('es-DO',o);
+const larga=d=>fecha(d,{weekday:'long',day:'numeric',month:'long'});
+const dias=()=>{const a=[];for(let i=1;a.length<12;i++){const d=new Date();d.setDate(d.getDate()+i);if(d.getDay())a.push(iso(d))}return a};
+const h12=h=>{const n=+h.slice(0,2);return(n%12||12)+':00 '+(n<12?'a. m.':'p. m.')};
+const activa=c=>c.clave&&(c.estado==='pendiente'||c.estado==='aprobada');
+const ocupada=h=>D.citas.some(c=>activa(c)&&c.dia===cita.dia&&c.hora===h);
+const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const INI=['bot','¡Hola! Soy Vico, el asistente de Victor Lentes. ¿Qué servicio quieres agendar?'];
+let chat=[INI],escribe=false;
+const corta=d=>fecha(d,{weekday:'short',day:'numeric',month:'short'});
+const futuras=()=>D.citas.filter(c=>activa(c)&&c.dia>=iso(new Date()));
+const libres=()=>['09:00','10:00','11:00','14:00','15:00','16:00'].filter(h=>!ocupada(h));
+function opciones(){
+if(paso===0)return[...SERV.map(x=>x[0]),'Mis citas'];
+if(paso===1)return dias().slice(0,6).map(corta);
+if(paso===2)return libres().map(h12);
+if(paso===5)return['Confirmar','Empezar de nuevo'];
+if(paso===6)return[...futuras().map((c,i)=>`Cancelar ${i+1}`),'Volver'];
+return[]}
+const PREG=['¿Qué servicio necesitas?','¿Qué día te conviene?','¿A qué hora?'];
+const VOC='examen vista graduacion contacto ajuste reparacion montura lunes martes miercoles jueves viernes sabado manana horario precio'.split(' ');
+function dist(a,b){let f=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const g=[i];for(let j=1;j<=b.length;j++)g[j]=Math.min(f[j]+1,g[j-1]+1,f[j-1]+(a[i-1]!==b[j-1]));f=g}return f[b.length]}
+const corregir=x=>x.replace(/[a-zñ]{5,}/g,w=>VOC.includes(w)?w:VOC.find(v=>dist(w,v)<=(w.length>6?2:1))||w);
+function datos(x){const f={},l=dias();
+const i=[/examen|revis.*(vista|ojos)|graduacion|consulta|veo (mal|borroso)|no veo/,/contacto|pupilentes/,/ajust|repar|rot[oa]|floj|torcid|se (me )?(rompio|partio)/].findIndex(r=>r.test(x));if(i>=0)f.serv=SERV[i][0];
+const sin=x.replace(/(por|en) la manana/g,''),num=x.match(/(?:\bel|\bdia) (\d{1,2})\b/)||(paso===1&&x.match(/^(\d{1,2})$/));
+let d=l.find(d=>x.includes(norm(corta(d))))||l.find(d=>num?+d.slice(8)===+num[1]:sin.includes(norm(fecha(d,{weekday:'long'}))));
+if(!d&&/\bmanana\b/.test(sin)){const t=new Date();t.setDate(t.getDate()+1);d=l.find(v=>v===iso(t))}if(d)f.dia=d;
+const h=x.match(/a las? (\d{1,2})/)||x.match(/\b(\d{1,2})(?::00)?\s*[ap]\.?\s?m/)||(paso===2&&x.match(/(\d{1,2})/));
+if(h){let n=+h[1];if(n<8)n+=12;if([9,10,11,14,15,16].includes(n))f.hora=String(n).padStart(2,'0')+':00'}return f}
+const TEMAS=`hola,buenas,buenos dias,saludos,klk,que tal,hey,wey|¡Hola! Qué gusto saludarte.~¡Buenas! Aquí estoy para ayudarte.~¡Hola! Cuéntame en qué te ayudo.
+gracias,agradec,te pasaste,excelente,genial,perfecto|¡Con gusto!~Para eso estoy.~¡Me alegra ayudarte!
+adios,chao,hasta luego,nos vemos,bye|¡Hasta luego! Cuida tu vista.~¡Que te vaya muy bien!
+quien eres,tu nombre,robot,eres humano,persona real|Soy Vico, el asistente automático de Victor Lentes. No soy una persona.
+ayuda,que puedes,que haces,como funciona,opciones,no se que|Puedo agendar, mostrar y cancelar citas, y responder dudas básicas sobre la vista y los lentes.
+horario,abren,cierran,abierto,feriado|El horario todavía lo debe confirmar la óptica.
+precio,cuesta,cuanto,vale,costo,barato,caro,oferta,descuento|Los precios y ofertas todavía los debe publicar la óptica.
+ubica,direccion,donde,queda,llegar,sucursal|La dirección todavía la debe publicar la óptica.
+pago,tarjeta,efectivo,transferencia,cuotas,seguro,ars|Las formas de pago y los seguros aceptados los debe confirmar la óptica.
+miopia,de lejos|La miopía hace que se vea borroso de lejos. Un examen determina la graduación que necesitas.
+hipermetrop|La hipermetropía suele dificultar ver de cerca y cansar la vista. Se confirma con un examen.
+astigmat|El astigmatismo puede distorsionar o nublar la visión a varias distancias. Se corrige según el examen.
+presbicia,de cerca,letra pequena,para leer|La presbicia dificulta enfocar de cerca y suele aparecer después de los 40.
+progresiv,bifocal,multifocal|Los progresivos corrigen varias distancias sin línea visible; los bifocales tienen dos zonas separadas.
+antirreflej,reflejo,manejar de noche|El antirreflejo reduce los brillos en el cristal, útil con pantallas y luces nocturnas.
+fotocrom,transition,oscurece|Los lentes fotocromáticos se oscurecen con los rayos UV. Dentro del carro pueden oscurecer poco.
+sol ,solar,uv ,playa|Para el sol, busca lentes con protección UV400. El color oscuro por sí solo no protege.
+azul,pantalla,computadora,celular,cansad,cansancio,tablet|Haz pausas: cada 20 minutos mira algo lejano durante 20 segundos, y parpadea seguido.
+limpi,cuid,lavar,empanad,sucio,rayad|Lava los lentes con agua y jabón neutro y sécalos con microfibra. Evita la camisa y el papel.
+dormir con,piscina,banar,lentes de contacto|Con lentes de contacto, no duermas ni te bañes con ellos salvo que tu especialista lo indique, y lava tus manos antes de tocarlos.
+nino,hijo,hija,bebe,escuela|En niños conviene un chequeo si se acercan mucho a las cosas, entrecierran los ojos o se quejan al leer.
+montura,armazon,forma de cara,rostro,estilo,moda|Como guía, las monturas rectangulares suelen favorecer caras redondas, y las redondas suavizan rasgos cuadrados.
+receta,graduacion vencida,cada cuanto,frecuencia,chequeo|Como guía general, un examen cada uno o dos años, o antes si notas cambios.
+llevar,necesito para,requisito|Lleva tus lentes actuales y tu última receta, si la tienes.
+dolor de cabeza,mareo,borros|Puede deberse a varias causas. No puedo diagnosticar; te recomiendo un examen, y un médico si persiste.`.split('\n').map(l=>{const[k,r]=l.split('|');return{k:k.split(','),r:r.split('~')}});
+const URG=/de repente|perdi la vision|no veo nada|destello|cortina|golpe en (el|un) ojo|quimico|cloro en|dolor fuerte|mucho dolor/;
+const ANIMO=[[/preocup|miedo|asust|nervios/,'Entiendo que te preocupe. '],[/molest|enojad|mal servicio|queja|pesimo/,'Lamento la molestia. '],[/urgente|rapido|apurad|ya mismo/,'Vamos rápido. ']];
+let tema=null;
+function saber(y){if(URG.test(y))return'Eso puede ser una urgencia. No esperes una cita: acude ahora a un centro de emergencias u oftalmólogo.';
+const pal=' '+y.replace(/[^a-z0-9ñ ]/g,' ').replace(/(.)\1{2,}/g,'$1')+' ';
+const top=TEMAS.map(t=>({t,p:t.k.reduce((a,k)=>a+(pal.includes(' '+k)?k.length:0),0)})).filter(v=>v.p).sort((a,b)=>b.p-a.p).slice(0,2);
+const animo=(ANIMO.find(([e])=>e.test(y))||[,''])[1];
+const di=t=>t.r[Math.random()*t.r.length|0];
+if(top.length){if(TEMAS.indexOf(top[0].t)>3)tema=top[0].t;return animo+top.map(v=>di(v.t)).join(' ')}
+if(tema&&/^(y eso|como asi|explica|repite|no entendi|mas)/.test(y))return'Te lo repito: '+tema.r[0];
+return animo?animo+'Cuéntame un poco más, o elige un servicio para agendar.':null}
+const FIJO=/^(hola|buen[oa]s|gracias|adios|chao)\b|quien eres|ayuda/;
+function pensar(t){const x=norm(t);
+if(paso===6){const c=futuras()[(+x.replace(/\D/g,''))-1];paso=0;if(c&&x.includes('cancelar'))return{cancelar:c};return'De acuerdo. ¿Qué servicio quieres agendar?'}
+if(/empezar|reiniciar/.test(x)){paso=0;cita={};return'Empecemos de nuevo. ¿Qué servicio quieres?'}
+if(/mis citas|cancelar/.test(x)){cita={};const l=futuras();if(!l.length){paso=0;return'No tienes citas pendientes. ¿Quieres agendar una?'}paso=6;return{ver:l}}
+if(paso<3){const y=corregir(x),f=datos(y),n=Object.keys(f).length;
+if(!n&&/agend|\bcita\b|turno|reserv/.test(y)&&!URG.test(y))return'¡Claro! '+PREG[paso];
+if(!n||URG.test(y)){const r=saber(y);
+if(!URG.test(y)&&!FIJO.test(y))return{ia:t,resp:(r||'No pude responder ahora mismo.')+'\n\n'+PREG[paso]};return r?r+'\n\n'+PREG[paso]:'No estoy seguro de haber entendido. Puedes decirme, por ejemplo: “examen el viernes a las 3”.\n\n'+PREG[paso]}
+Object.assign(cita,f);
+if(!cita.serv){paso=0;return'Anotado. '+PREG[0]}
+if(!cita.dia){paso=1;return`Perfecto, ${cita.serv.toLowerCase()}. ${PREG[1]}`}
+if(!libres().length){delete cita.dia;paso=1;return'Ese día está lleno. Prueba con otro.'}
+if(!cita.hora||ocupada(cita.hora)){const no=cita.hora?'Esa hora está ocupada. ':'';delete cita.hora;paso=2;return`${no}El ${larga(cita.dia)}. ${PREG[2]}`}
+paso=3;return`Tengo ${cita.serv.toLowerCase()} el ${larga(cita.dia)} a las ${h12(cita.hora)} ¿A nombre de quién?`}
+if(paso===3){cita.n=t;paso=4;return'¿Cuál es tu número de teléfono?'}
+if(paso===4){if(t.replace(/\D/g,'').length<10)return'Necesito un teléfono de al menos 10 dígitos.';cita.tel=t;paso=5;return`Revisa tu cita:\n${cita.serv}\n${larga(cita.dia)}, ${h12(cita.hora)}\n${cita.n}, ${cita.tel}`}
+if(/confirm|^si\b/.test(x))return{enviar:{...cita}};
+return'Toca Confirmar o Empezar de nuevo.'}
+const abajo=()=>{if(location.hash==='#citas'){ver();scrollTo(0,1e6)}};
+const IA='https://vico-bot.yaguistudios.workers.dev';
+let S=null,modo='entrar';
+const jefe=()=>S&&S.rol!=='cliente';
+function sesion(v){S=v;P={};chat=[INI];paso=0;cita={};if(v){D.nom=v.nombre;D.user=v.user;save()}}
+async function api(body){const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);
+try{const tk=auth.currentUser?await auth.currentUser.getIdToken():'';const r=await fetch(IA,{method:'POST',headers:{'Content-Type':'application/json',...(tk?{Authorization:'Bearer '+tk}:{})},body:JSON.stringify(body),signal:c.signal});return await r.json()}finally{clearTimeout(t)}}
+function responder(t){t=t.trim();if(escribe||!t)return;const orden=jefe()&&paso===0&&!opciones().includes(t)&&!/mis citas|cancelar|empezar|reiniciar/.test(norm(t));chat.push(['yo',t]);escribe=true;abajo();setTimeout(async()=>{let r;try{
+if(orden){try{const a=await api({accion:'chat',texto:t,instruccion:true});r=a.respuesta||a.error}catch{r='No pude conectarme. No se guardó nada.'}}
+else{r=pensar(t);if(r.ia){const q=PREG[paso];try{const a=await api({accion:'chat',texto:r.ia});r=a.respuesta?a.respuesta+'\n\n'+q:r.resp}catch{r=r.resp}}}
+if(r.enviar){try{const a=await api({accion:'cita',...r.enviar});if(a.id){D.citas.push(a);save();paso=0;cita={};chat.push(['tk',a.id]);r='Este es tu ticket. OJO: tu cita TODAVÍA NO está confirmada. El dueño o un administrador debe aprobarla. Descarga el comprobante y vuelve a este chat para ver la respuesta.'}else{r=a.error||'No se pudo enviar.';if(/hora/.test(r)){paso=2;delete cita.hora}}}catch{r='No pude conectarme. La cita NO se envió. Toca Confirmar para reintentar.'}}
+else if(r.cancelar){const c=r.cancelar;try{const a=await api({accion:'cancelar',id:c.id,clave:c.clave});if(a.ok){c.estado='cancelada';save();r='Cancelé esa cita.'}else r=a.error}catch{r='No pude conectarme. La cita no se canceló.'}}
+else if(r.ver){r.ver.forEach(c=>chat.push(['tk',c.id]));r='Arriba están tus citas. Puedes cancelar una o volver.'}
+}catch(e){console.error(e);r='Algo falló. Escribe “empezar de nuevo”.'}
+chat.push(['bot',r]);escribe=false;abajo()},550)}
+let P={};
+const EST={pendiente:'PENDIENTE: aún NO confirmada',aprobada:'APROBADA: cita confirmada',rechazada:'RECHAZADA',cancelada:'CANCELADA'};
+const lineas=c=>[['Servicio',c.serv],['Fecha',larga(c.dia)],['Hora',h12(c.hora)],['Nombre',c.n],['Teléfono',c.tel]];
+function ticket(id){const c=P[id]||D.citas.find(c=>c.id===id);if(!c)return'';const adm=!!P[id];
+return`<div class="tk"><h3>${adm?'Nueva solicitud de cita':'Victor Lentes, comprobante'}</h3><div class="num">N.º ${c.id}</div>${lineas(c).map(([a,b])=>`<p>${a}: <b>${esc(b)}</b></p>`).join('')}<p class="est ${c.estado}">${EST[c.estado]||c.estado}</p><div class="ac">${adm?(c.estado==='pendiente'?`<button class="go" data-si="${c.id}">Aprobar</button><button data-no="${c.id}">Rechazar</button>`:''):`<button class="go" data-pdf="${c.id}">Descargar PDF</button>`}</div></div>`}
+function pdf(c){const v=document.createElement('canvas'),g=v.getContext('2d');v.width=800;v.height=1100;
+const t=(s,y,f,col='#14201a')=>{g.font=f+' sans-serif';g.fillStyle=col;g.fillText(s,400,y,700)};
+g.fillStyle='#fffdf4';g.fillRect(0,0,800,1100);g.fillStyle='#137a45';g.fillRect(0,0,800,150);g.textAlign='center';
+t('VICTOR LENTES',75,'bold 52px','#fff');t('Comprobante de solicitud de cita',122,'28px','#fff');t('N.º '+c.id,250,'bold 90px');
+g.strokeStyle='#137a45';g.lineWidth=4;g.setLineDash([16,12]);g.beginPath();g.moveTo(30,300);g.lineTo(770,300);g.stroke();
+lineas(c).forEach(([a,b],i)=>{t(a,365+i*100,'24px','#5c6b63');t(b,405+i*100,'bold 34px')});
+g.fillStyle=c.estado==='aprobada'?'#c4f2d8':c.estado==='pendiente'?'#ffe9a8':'#f8d0cc';g.fillRect(40,870,720,170);
+t(EST[c.estado],935,'bold 38px');t(c.estado==='pendiente'?'Este ticket NO confirma la cita.':'Estado al momento de la descarga.',980,'26px');
+if(c.estado==='pendiente')t('Espera la aprobación del dueño o un administrador.',1018,'26px');
+const img=atob(v.toDataURL('image/jpeg',.92).split(',')[1]),cont='q 400 0 0 550 0 0 cm /I Do Q';
+const obj=['<</Type/Catalog/Pages 2 0 R>>','<</Type/Pages/Kids[3 0 R]/Count 1>>','<</Type/Page/Parent 2 0 R/MediaBox[0 0 400 550]/Resources<</XObject<</I 4 0 R>>>>/Contents 5 0 R>>',`<</Type/XObject/Subtype/Image/Width 800/Height 1100/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${img.length}>>stream\n${img}\nendstream`,`<</Length ${cont.length}>>stream\n${cont}\nendstream`];
+let s='%PDF-1.4\n';const pos=obj.map((o,i)=>{const p=s.length;s+=`${i+1} 0 obj\n${o}\nendobj\n`;return p});
+const x=s.length;s+=`xref\n0 6\n0000000000 65535 f \n${pos.map(p=>String(p).padStart(10,'0')+' 00000 n \n').join('')}trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`;
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([Uint8Array.from(s,ch=>ch.charCodeAt(0))],{type:'application/pdf'}));a.download=`ticket-${c.id}.pdf`;document.body.append(a);a.click();a.remove()}
+let rev=false;
+async function revisar(){if(rev||document.hidden||escribe)return;rev=true;let cambio=false;try{
+if(jefe()){const a=await api({accion:'pendientes'});if(a.citas){for(const c of a.citas)if(!P[c.id]){P[c.id]=c;chat.push(['tk',c.id]);cambio=true}
+for(const c of Object.values(P))if(c.estado==='pendiente'&&!a.citas.some(v=>v.id===c.id)){delete P[c.id];chat=chat.filter(v=>v[1]!==c.id);cambio=true}}}
+const mias=D.citas.filter(c=>activa(c)&&c.dia>=iso(new Date()));
+if(mias.length){const a=await api({accion:'estado',lista:mias.map(({id,clave})=>({id,clave}))});for(const n of a.citas||[]){const c=mias.find(c=>c.id===n.id);if(c.estado!==n.estado){c.estado=n.estado;save();cambio=true;
+chat.push(['bot',n.estado==='aprobada'?`¡Confirmado! Tu cita N.º ${c.id} fue APROBADA. Te esperamos el ${larga(c.dia)} a las ${h12(c.hora)}.`:`Tu cita N.º ${c.id} fue ${n.estado}. Puedes pedir otra fecha.`],['tk',c.id])}}}
+}catch{}rev=false;if(cambio)abajo()}
+const acceso=()=>`<form id="acc" class="card"><h2>${modo==='entrar'?'Iniciar sesión':'Crear cuenta'}</h2>${modo==='entrar'?'':'<label for="an">Nombre</label><input id="an" required maxlength="40">'}<label for="au">Usuario</label><input id="au" required autocapitalize="none" autocomplete="username" pattern="[A-Za-z0-9_.]{3,20}"><label for="ac">Contraseña</label><input id="ac" type="password" required minlength="8" autocomplete="${modo==='entrar'?'current-password':'new-password'}">${modo==='entrar'?'':'<label for="ac2">Confirmar contraseña</label><input id="ac2" type="password" required minlength="8" autocomplete="new-password"><label for="ad">Código de dueño (opcional)</label><input id="ad" type="password">'}<p class="err" role="alert">${error}</p><button class="go">${modo==='entrar'?'Entrar':'Registrarme'}</button> <button type="button" data-modo="${modo==='entrar'?'registro':'entrar'}">${modo==='entrar'?'Crear cuenta':'Ya tengo cuenta'}</button></form>`;
+function agenda(){return`<div class="chat"><div class="head">${av(1)}<div><b>Vico</b><br><small>Asistente de citas</small></div></div>${chat.map(([q,t])=>q==='tk'?ticket(t):`<div class="msg ${q==='yo'?'yo':''}">${esc(t)}</div>`).join('')}${escribe?'<div class="msg puntos" aria-label="Escribiendo"><i></i><i></i><i></i></div>':`<div class="ops">${opciones().map(o=>`<button data-op="${o}">${o}</button>`).join('')}</div>`}</div>
+<form id="chat"><input name="t" aria-label="Mensaje" placeholder="Escribe un mensaje" autocomplete="off" required><button class="go" aria-label="Enviar">${I('M4 12l16-8-6 17-3-7z')}</button></form>`}
+const lista=()=>POSTS.map(p=>{const l=LIKES[p.id]||{},me=!!(S&&l[S.uid]),n=Object.keys(l).length;return`<article class="card"><div class="head">${av(1)}<div><b>Victor Lentes</b><br><small>@${esc(p.user||'victorlentes')}</small></div></div><p>${esc(p.txt)}</p>${p.img?`<img src="${p.img}" alt="Imagen de la publicación">`:''}<div class="bar"><button data-like="${p.id}" class="like ${me?'on':''}" aria-pressed="${me}">${COR}${n||''} Me gusta</button>${jefe()?`<button data-borrar="${p.id}" aria-label="Eliminar publicación">${BAS}</button>`:''}</div></article>`}).join('')||'<p class="card"><small>Aún no hay publicaciones.</small></p>';
+const pintar=()=>{const l=document.getElementById('lista');if(l)l.innerHTML=lista()};
+async function admin(u,si){const p=document.querySelector('#adm .err');try{const x=(await get(ref(db,'usernames/'+u))).val();if(!x)p.textContent='No existe ese usuario.';else if(x.uid===S.uid)p.textContent='Ese eres tú.';else{await set(ref(db,'roles/'+x.uid),si?{rol:'admin'}:null);p.textContent='@'+u+(si?' ahora es administrador.':' ya no es administrador.')}}catch(e){p.textContent='No se pudo cambiar.'}}
+async function cargar(u){if(!u){sesion(null);return ver()}
+const[a,b,p]=await Promise.all([get(ref(db,'users/'+u.uid)),get(ref(db,'roles/'+u.uid)),get(ref(db,'perfil/'+u.uid))]),x=a.val();
+if(!x){sesion(null);return ver()}
+sesion({uid:u.uid,user:x.user,nombre:x.nombre,rol:(b.val()||{}).rol||'cliente'});Object.assign(D,p.val()||{});save();ver()}
+const V={
+inicio:()=>(jefe()?`<form id="pub" class="card"><div class="head">${av()}<textarea id="txt" rows="1" aria-label="Nueva publicación" placeholder="¿Qué quieres compartir?"></textarea></div><div class="bar"><label class="file"><span>${CAM}Foto</span><input class="hid" type="file" id="img" accept="image/*"></label><button class="go">Publicar</button></div></form>`:'')+`<div id="lista">${lista()}</div>`,
+citas:agenda,
+perfil:()=>{if(!S)return acceso();const faltan=Math.ceil((D.cambio+6048e5-Date.now())/864e5);return`<div class="card"><div class="port"><div class="cover" ${bg(D.portada)}></div><label class="cam">${CAM}Portada<input class="hid" type="file" data-foto="portada" accept="image/*"></label></div><label class="foto big av" ${bg(D.foto)} aria-label="Cambiar foto de perfil">${D.foto?'':esc(D.nom[0]||'?')}<i>${CAM}</i><input class="hid" type="file" data-foto="foto" accept="image/*"></label><h2>${esc(D.nom)}</h2><small>@${esc(D.user)}</small><p>${esc(D.bio)}</p><div class="stats"><div><b>${POSTS.filter(p=>p.uid===S.uid).length}</b>Publicaciones</div><div><b>${D.citas.length}</b>Citas</div></div></div>
+<div class="card"><small>Cuenta: ${esc(S.rol)}${jefe()?'. Escríbele datos al bot para que los memorice. Comandos: ver memoria, olvida 1':''}</small><p><button data-salir="1">Cerrar sesión</button></p></div>${S.rol==='dueño'?'<form id="adm" class="card"><label for="ua">Administradores</label><input id="ua" placeholder="usuario" pattern="[a-z0-9_.]{3,20}" required><p class="err" role="status"></p><button class="go">Hacer admin</button> <button type="button" data-quitar="1">Quitar admin</button></form>':''}
+<details class="card"><summary>Editar perfil</summary><form id="per"><label for="nom">Nombre</label><input id="nom" value="${esc(D.nom)}" required maxlength="40"><label for="user">Nombre de usuario</label><input id="user" value="${esc(D.user)}" ${faltan>0?'disabled':''} pattern="[a-z0-9_.]{3,20}" title="3 a 20 minúsculas, números, punto o guion bajo"><small>${faltan>0?`Podrás cambiarlo en ${faltan} día(s).`:'Solo puedes cambiarlo una vez cada 7 días.'}</small><label for="bio">Descripción</label><textarea id="bio" maxlength="160">${esc(D.bio)}</textarea><button class="go">Guardar perfil</button></form></details>`}};
+function ver(){const h=location.hash.slice(1),k=V[h]?h:'inicio';m.innerHTML=(aviso?`<p class="card" role="status">${aviso}</p>`:'')+V[k]();aviso='';document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+k))}
+const foto=(f,max)=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(i.src);ok(c.toDataURL('image/jpeg',.75))};i.onerror=no;i.src=URL.createObjectURL(f)});
+m.onchange=async e=>{if(e.target.id==='img'){e.target.previousElementSibling.innerHTML=e.target.files[0]?I('M4 12l5 5L20 6')+'Foto lista':CAM+'Foto';return}const k=e.target.dataset.foto,f=e.target.files&&e.target.files[0];if(!k||!f)return;try{D[k]=await foto(f,k==='foto'?300:900);save();if(S)await set(ref(db,'perfil/'+S.uid+'/'+k),D[k])}catch(x){aviso='No pude abrir esa imagen. Prueba con otra.'}ver()};
+m.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.op)return responder(d.op);
+if(d.pdf)return pdf(D.citas.find(c=>c.id===d.pdf));
+const id=d.si||d.no;if(id){b.disabled=true;return api({accion:'decidir',id,aprobar:!!d.si}).then(a=>{if(a.ok){P[id].estado=a.estado;chat.push(['bot',`Ticket ${id} ${a.estado}. El cliente lo verá en su chat.`])}else chat.push(['bot',a.error]);abajo()}).catch(()=>{b.disabled=false;chat.push(['bot','No pude conectarme.']);abajo()})}
+if(d.modo){modo=d.modo;error='';return ver()}
+if(d.salir){signOut(auth);return}
+if((d.borrar||d.cancelar)&&!d.ok){d.ok=1;b.textContent='Confirmar';return}
+if(d.like){if(!S){aviso='Inicia sesión para dar Me gusta.';location.hash='#perfil';return}const me=LIKES[d.like]&&LIKES[d.like][S.uid];set(ref(db,'likes/'+d.like+'/'+S.uid),me?null:true).catch(()=>{});return}
+if(d.borrar){if(jefe()){remove(ref(db,'posts/'+d.borrar)).catch(()=>{});remove(ref(db,'likes/'+d.borrar)).catch(()=>{})}return}
+if(d.quitar)return admin(document.getElementById('ua').value.trim().toLowerCase(),0);
+if(d.cancelar)D.citas=D.citas.filter(c=>c.id!=d.cancelar);else return;save();ver()};
+m.onsubmit=async e=>{e.preventDefault();const f=e.target,q=s=>f.querySelector(s);
+if(f.id==='chat')return responder(q('input').value);
+if(f.id==='adm')return admin(q('#ua').value.trim().toLowerCase(),1);
+if(f.id==='acc'){const btn=q('.go'),u=q('#au').value.trim().toLowerCase(),c=q('#ac').value;btn.disabled=true;let er='';try{
+if(modo==='entrar'){const x=(await get(ref(db,'usernames/'+u))).val();await signInWithEmailAndPassword(auth,x?x.em:u+DOM,c)}
+else if(c!==q('#ac2').value)er='Las contraseñas no coinciden.';
+else if((await get(ref(db,'usernames/'+u))).exists())er='Ese usuario ya existe.';
+else{reg=true;const n=q('#an').value.trim(),cod=q('#ad').value,em=u+DOM,r=await createUserWithEmailAndPassword(auth,em,c),id=r.user.uid,w={['usernames/'+u]:{uid:id,em},['users/'+id]:{nombre:n,user:u,em}};
+if(cod)w['roles/'+id]={rol:'dueño',codigo:cod};
+try{await update(ref(db),w)}catch(x){if(!cod)throw x;delete w['roles/'+id];await update(ref(db),w);er='Código de dueño incorrecto. Tu cuenta quedó como cliente.'}
+reg=false;await cargar(r.user)}
+}catch(x){reg=false;const k=x.code||'';er=/invalid|wrong|not-found|credential/.test(k)?'Usuario o contraseña incorrectos.':/in-use/.test(k)?'Ese usuario ya existe.':/weak/.test(k)?'Contraseña muy débil.':/too-many/.test(k)?'Demasiados intentos. Espera unos minutos.':'No pude conectarme.'}
+const p=q('.err');if(p)p.innerHTML=esc(er);btn.disabled=false;return}
+if(f.id==='pub'){const txt=q('#txt').value.trim(),a=q('#img').files[0];let img='';if(a){try{img=await foto(a,900)}catch(x){aviso='No pude abrir esa imagen.';return ver()}}if(!txt&&!img)return;if(!jefe())return;try{const o={txt,uid:S.uid,user:S.user,ts:serverTimestamp()};if(img)o.img=img;await push(ref(db,'posts'),o)}catch(x){aviso='No se pudo publicar.'}return ver()}
+else{if(!S)return;const nom=q('#nom').value.trim()||D.nom,bio=q('#bio').value,old=D.user,u=q('#user');let nu=old,cam=D.cambio;if(!u.disabled&&u.value&&u.value!==old){nu=u.value;cam=Date.now()}
+try{const w={['users/'+S.uid+'/nombre']:nom,['perfil/'+S.uid]:{bio,foto:D.foto||'',portada:D.portada||'',cambio:cam}};
+if(nu!==old){w['usernames/'+old]=null;w['usernames/'+nu]={uid:S.uid,em:(await get(ref(db,'users/'+S.uid+'/em'))).val()};w['users/'+S.uid+'/user']=nu}
+await update(ref(db),w);D.nom=nom;D.bio=bio;D.user=nu;D.cambio=cam;S.nombre=nom;S.user=nu;aviso='Perfil guardado.'}catch(x){aviso='No se pudo guardar (¿ese usuario ya existe?).'}}
+save();ver()};
+onhashchange=()=>{ver();scrollTo(0,location.hash==='#citas'?1e6:0);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)m.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:280,easing:'ease-out'})};onValue(query(ref(db,'posts'),orderByChild('ts'),limitToLast(30)),n=>{POSTS=[];n.forEach(c=>{POSTS.unshift({id:c.key,...c.val()})});pintar()});
+onValue(ref(db,'likes'),n=>{LIKES=n.val()||{};pintar()});
+onAuthStateChanged(auth,u=>{if(!reg)cargar(u).catch(()=>{})});
+ver();revisar();setInterval(revisar,15000);addEventListener('hashchange',revisar);
+</script></body></html>
