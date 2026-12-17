@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Victor Lentes</title>
+<meta name="claude:search" content="Red social de la óptica Victor Lentes con publicaciones de texto e imágenes, un bot para agendar citas y perfil editable. Diseño verde claro y blanco. Prototipo que guarda los datos en el dispositivo.">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--v:#3ecf80;--vt:#137a45;--s:#f1f4f2;--c:#fff;--t:#0f1713;--g:#6d7a73;--l:#e8ece9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--vt:#5fdd98;--s:#1b211e;--c:#0b0f0d;--t:#edf3ef;--g:#93a099;--l:#222a26}}
+:root[data-theme="dark"]{color-scheme:dark;--vt:#5fdd98;--s:#1b211e;--c:#0b0f0d;--t:#edf3ef;--g:#93a099;--l:#222a26}
+*{box-sizing:border-box}body{margin:0;background:var(--c);color:var(--t);font:15px/1.45 Outfit,system-ui,sans-serif;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
+header,main{max-width:560px;margin:auto}header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--c);display:flex;align-items:center;gap:8px;padding:10px 16px;font-size:1.25rem;font-weight:700;letter-spacing:-.03em;border-bottom:1px solid var(--l)}header svg{width:26px;height:26px;color:var(--vt)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--c);z-index:6}
+main{padding-bottom:80px}small{color:var(--g);font-size:.82rem}h2{margin:0;font-size:1.25rem;line-height:1.2}p{margin:8px 0}
+.card{padding:14px 16px;border-bottom:1px solid var(--l)}.head{display:flex;gap:10px;align-items:center}.head b{line-height:1.2}
+.av{width:38px;height:38px;flex:none;border-radius:50%;background:var(--v) center/cover;color:#06351d;display:grid;place-items:center;font-weight:700}
+button,.file,summary{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:500 .9rem Outfit,system-ui,sans-serif;border:0;border-radius:10px;background:var(--s);color:var(--t);min-height:36px;padding:7px 14px;cursor:pointer}
+button:active,.file:active,summary:active{opacity:.6}button.go,button.on{background:var(--v);color:#06351d;font-weight:700}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.bar .file,.bar button:not(.go){background:none;color:var(--g);padding:7px 0}#pub .bar{padding-left:48px}#pub .go{border-radius:99px;padding:6px 18px}
+button.like.on{color:var(--vt)}button.like.on .ic{fill:currentColor}
+input,textarea{width:100%;font:inherit;color:var(--t);background:var(--s);border:0;border-radius:10px;padding:11px 12px}textarea{resize:none;min-height:72px}
+#txt{background:none;min-height:38px;padding:8px 0;field-sizing:content;outline:0}
+article img{display:block;width:calc(100% + 32px);margin:8px -16px 0}
+.hid{position:absolute;opacity:0;width:1px!important;height:1px}label:has(:focus-visible),:focus-visible{outline:2px solid var(--vt);outline-offset:2px}
+.port{position:relative;margin:-14px -16px 0}.cover{height:130px;background:var(--s) center/cover}
+.cam{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:99px;background:#0009;color:#fff;font-size:.78rem;cursor:pointer}.cam .ic{width:15px;height:15px}
+.big{width:84px;height:84px;margin:-42px 0 8px;border:4px solid var(--c);position:relative;font-size:1.8rem;cursor:pointer}.foto i{position:absolute;right:-4px;bottom:-2px;width:28px;height:28px;border-radius:50%;background:var(--v);border:2px solid var(--c);display:grid;place-items:center}.foto i .ic{width:14px;height:14px}
+.stats{display:flex;gap:18px;margin-top:8px;color:var(--g)}.stats b{color:var(--t);margin-right:4px}
+details.card{border:0;padding-top:0}summary{display:flex;width:100%;list-style:none}summary::-webkit-details-marker{display:none}label{display:block;margin:14px 0 4px;font-weight:500}.cam,.file,.foto{margin-top:0}label.cam,label.file,label.foto{margin-bottom:0}label.foto{margin:-42px 0 8px}#per .go{width:100%;margin-top:14px}
+.card:has(.msg){border:0;display:flex;flex-direction:column;min-height:60vh;justify-content:flex-end}.bot{margin-bottom:auto;padding-bottom:14px}
+.msg{max-width:82%;align-self:flex-start;background:var(--s);padding:9px 13px;border-radius:18px;margin:2px 0}.msg.yo{align-self:flex-end;background:var(--v);color:#06351d}
+.ops{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:12px}.ops button{border-radius:99px;background:none;border:1px solid var(--v);color:var(--vt)}
+#tel{display:flex;gap:8px;margin-top:12px}.cita{display:flex;justify-content:space-between;align-items:center;gap:10px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;background:var(--c);border-top:1px solid var(--l);padding:4px 0 calc(4px + env(safe-area-inset-bottom,0px))}
+nav a{flex:1;max-width:140px;text-align:center;text-decoration:none;color:var(--g);font-size:.7rem;padding:5px}nav svg{display:block;width:23px;height:23px;margin:0 auto 2px}nav a.on{color:var(--t);font-weight:700}nav a.on svg{color:var(--vt);stroke-width:2.4}nav a:focus{outline:0;background:var(--s)}nav a:focus:not(:focus-visible){background:none}
+.pasos{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;list-style:none;padding:0;margin:14px 0}.pasos li{border-top:4px solid var(--l);border-radius:2px;padding-top:5px;font-size:.75rem;color:var(--g)}.pasos .hecho{border-color:var(--v)}.pasos .act{border-color:var(--v);color:var(--t);font-weight:700}
+.msg{width:fit-content;margin-bottom:12px}
+.serv{display:flex;width:100%;justify-content:space-between;text-align:left;border:1px solid var(--l);background:none;border-radius:16px;padding:14px;margin-bottom:8px}.serv small{display:block}.serv em{font-style:normal;color:var(--vt);white-space:nowrap}
+.dias{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.dias button{flex-direction:column;gap:0;border-radius:14px;padding:8px}.dias b{font-size:1.3rem}
+h4{margin:10px 0 6px;font-weight:500;color:var(--g)}.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}button:disabled{opacity:.35;text-decoration:line-through;cursor:default}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0 0 12px;padding:14px;border:1px solid var(--l);border-radius:16px}dt{color:var(--g)}dd{margin:0;text-align:right;font-weight:700}
+#res input{margin-bottom:8px}#res .go{width:100%}.err{color:#c0392b;margin:0 0 6px}.volver{display:flex;margin:12px auto 0;background:none;color:var(--g)}
+.cita{justify-content:flex-start;margin-top:12px}.cita button{margin-left:auto}.fch{width:48px;flex:none;text-align:center;border-radius:12px;background:var(--s);padding:5px 0;font-size:.72rem}.fch b{display:block;font-size:1.15rem}
+.card:has(.msg){min-height:0;justify-content:flex-start}
+.chat{display:flex;flex-direction:column;padding:12px 14px 70px}.chat .head{margin-bottom:12px}.chat .msg{white-space:pre-line;margin:3px 0}
+.chat .ops{margin-top:10px}.puntos{display:flex;gap:4px;padding:14px}.puntos i{width:7px;height:7px;border-radius:50%;background:var(--g);animation:p 1s infinite}.puntos i:nth-child(2){animation-delay:.15s}.puntos i:nth-child(3){animation-delay:.3s}@keyframes p{50%{opacity:.25;transform:translateY(-3px)}}
+#chat{position:fixed;left:0;right:0;bottom:calc(57px + env(safe-area-inset-bottom,0px));max-width:560px;margin:auto;display:flex;gap:8px;padding:8px 12px;background:var(--c)}#chat input{border-radius:99px}#chat button{border-radius:50%;width:42px;height:42px;padding:0;flex:none}
+</style></head><body>
+<header><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="14" r="4"/><circle cx="18" cy="14" r="4"/><path d="M10 13q2-2 4 0M2 14l2-7M22 14l-2-7"/></svg>Victor Lentes</header><main id="m"></main>
+<nav><a href="#inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Inicio</a><a href="#citas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Citas</a><a href="#perfil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-8 15-8 16 0"/></svg>Perfil</a></nav>
+<script>
+const m=document.getElementById('m');
+const I=p=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>`;
+const CAM=I('M3 8h4l2-3h6l2 3h4v12H3zM12 10a3.5 3.5 0 100 7 3.5 3.5 0 000-7'),COR=I('M12 20C-4 10 6-1 12 7c6-8 16 3 0 13z'),BAS=I('M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let D={nom:'Tu nombre',user:'usuario',bio:'',foto:'',portada:'',cambio:0,posts:[{id:1,optica:1,txt:'¡Bienvenidos a Victor Lentes! Aquí encontrarás novedades y consejos para cuidar tu vista.',like:false}],citas:[]};
+try{D=Object.assign(D,JSON.parse(localStorage.getItem('vl3')))}catch(e){}
+let aviso='',paso=0,cita={},error='';
+const save=()=>{try{localStorage.setItem('vl3',JSON.stringify(D))}catch(e){aviso='No hay espacio para guardar. Elimina publicaciones con imágenes.'}};
+const bg=u=>u?`style="background-image:url('${u}')"`:'';
+const av=o=>o?'<span class="av">VL</span>':`<span class="av" ${bg(D.foto)}>${D.foto?'':esc(D.nom[0]||'?')}</span>`;
+const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const SERV=[['Examen visual','Revisión de tu graduación','30 min'],['Lentes de contacto','Adaptación y orientación','45 min'],['Ajuste o reparación','Monturas flojas o dañadas','15 min']];
+const fecha=(d,o)=>new Date(d+'T12:00').toLocaleDateString('es-DO',o);
+const larga=d=>fecha(d,{weekday:'long',day:'numeric',month:'long'});
+const dias=()=>{const a=[];for(let i=1;a.length<12;i++){const d=new Date();d.setDate(d.getDate()+i);if(d.getDay())a.push(iso(d))}return a};
+const h12=h=>{const n=+h.slice(0,2);return(n%12||12)+':00 '+(n<12?'a. m.':'p. m.')};
+const ocupada=h=>D.citas.some(c=>c.dia===cita.dia&&c.hora===h);
+const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const INI=['bot','¡Hola! Soy Vico, el asistente de Victor Lentes. ¿Qué servicio quieres agendar?'];
+let chat=[INI],escribe=false;
+const corta=d=>fecha(d,{weekday:'short',day:'numeric',month:'short'});
+const futuras=()=>D.citas.filter(c=>c.dia>=iso(new Date()));
+const libres=()=>['09:00','10:00','11:00','14:00','15:00','16:00'].filter(h=>!ocupada(h));
+function opciones(){
+if(paso===0)return[...SERV.map(x=>x[0]),'Mis citas'];
+if(paso===1)return dias().slice(0,6).map(corta);
+if(paso===2)return libres().map(h12);
+if(paso===5)return['Confirmar','Empezar de nuevo'];
+if(paso===6)return[...futuras().map((c,i)=>`Cancelar ${i+1}`),'Volver'];
+return[]}
+const PREG=['¿Qué servicio necesitas?','¿Qué día te conviene?','¿A qué hora?'];
+const VOC='examen vista graduacion contacto ajuste reparacion montura lunes martes miercoles jueves viernes sabado manana horario precio'.split(' ');
+function dist(a,b){let f=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const g=[i];for(let j=1;j<=b.length;j++)g[j]=Math.min(f[j]+1,g[j-1]+1,f[j-1]+(a[i-1]!==b[j-1]));f=g}return f[b.length]}
+const corregir=x=>x.replace(/[a-zñ]{5,}/g,w=>VOC.includes(w)?w:VOC.find(v=>dist(w,v)<=(w.length>6?2:1))||w);
+function datos(x){const f={},l=dias();
+const i=[/examen|revis.*(vista|ojos)|graduacion|consulta|veo (mal|borroso)|no veo/,/contacto|pupilentes/,/ajust|repar|rot[oa]|floj|torcid|se (me )?(rompio|partio)/].findIndex(r=>r.test(x));if(i>=0)f.serv=SERV[i][0];
+const sin=x.replace(/(por|en) la manana/g,''),num=x.match(/(?:\bel|\bdia) (\d{1,2})\b/)||(paso===1&&x.match(/^(\d{1,2})$/));
+let d=l.find(d=>x.includes(norm(corta(d))))||l.find(d=>num?+d.slice(8)===+num[1]:sin.includes(norm(fecha(d,{weekday:'long'}))));
+if(!d&&/\bmanana\b/.test(sin)){const t=new Date();t.setDate(t.getDate()+1);d=l.find(v=>v===iso(t))}if(d)f.dia=d;
+const h=x.match(/a las? (\d{1,2})/)||x.match(/\b(\d{1,2})(?::00)?\s*[ap]\.?\s?m/)||(paso===2&&x.match(/(\d{1,2})/));
+if(h){let n=+h[1];if(n<8)n+=12;if([9,10,11,14,15,16].includes(n))f.hora=String(n).padStart(2,'0')+':00'}return f}
+const TEMAS=`hola,buenas,buenos dias,saludos,klk,que tal,hey,wey|¡Hola! Qué gusto saludarte.~¡Buenas! Aquí estoy para ayudarte.~¡Hola! Cuéntame en qué te ayudo.
+gracias,agradec,te pasaste,excelente,genial,perfecto|¡Con gusto!~Para eso estoy.~¡Me alegra ayudarte!
+adios,chao,hasta luego,nos vemos,bye|¡Hasta luego! Cuida tu vista.~¡Que te vaya muy bien!
+quien eres,tu nombre,robot,eres humano,persona real|Soy Vico, el asistente automático de Victor Lentes. No soy una persona.
+ayuda,que puedes,que haces,como funciona,opciones,no se que|Puedo agendar, mostrar y cancelar citas, y responder dudas básicas sobre la vista y los lentes.
+horario,abren,cierran,abierto,feriado|El horario todavía lo debe confirmar la óptica.
+precio,cuesta,cuanto,vale,costo,barato,caro,oferta,descuento|Los precios y ofertas todavía los debe publicar la óptica.
+ubica,direccion,donde,queda,llegar,sucursal|La dirección todavía la debe publicar la óptica.
+pago,tarjeta,efectivo,transferencia,cuotas,seguro,ars|Las formas de pago y los seguros aceptados los debe confirmar la óptica.
+miopia,de lejos|La miopía hace que se vea borroso de lejos. Un examen determina la graduación que necesitas.
+hipermetrop|La hipermetropía suele dificultar ver de cerca y cansar la vista. Se confirma con un examen.
+astigmat|El astigmatismo puede distorsionar o nublar la visión a varias distancias. Se corrige según el examen.
+presbicia,de cerca,letra pequena,para leer|La presbicia dificulta enfocar de cerca y suele aparecer después de los 40.
+progresiv,bifocal,multifocal|Los progresivos corrigen varias distancias sin línea visible; los bifocales tienen dos zonas separadas.
+antirreflej,reflejo,manejar de noche|El antirreflejo reduce los brillos en el cristal, útil con pantallas y luces nocturnas.
+fotocrom,transition,oscurece|Los lentes fotocromáticos se oscurecen con los rayos UV. Dentro del carro pueden oscurecer poco.
+sol ,solar,uv ,playa|Para el sol, busca lentes con protección UV400. El color oscuro por sí solo no protege.
+azul,pantalla,computadora,celular,cansad,cansancio,tablet|Haz pausas: cada 20 minutos mira algo lejano durante 20 segundos, y parpadea seguido.
+limpi,cuid,lavar,empanad,sucio,rayad|Lava los lentes con agua y jabón neutro y sécalos con microfibra. Evita la camisa y el papel.
+dormir con,piscina,banar,lentes de contacto|Con lentes de contacto, no duermas ni te bañes con ellos salvo que tu especialista lo indique, y lava tus manos antes de tocarlos.
+nino,hijo,hija,bebe,escuela|En niños conviene un chequeo si se acercan mucho a las cosas, entrecierran los ojos o se quejan al leer.
+montura,armazon,forma de cara,rostro,estilo,moda|Como guía, las monturas rectangulares suelen favorecer caras redondas, y las redondas suavizan rasgos cuadrados.
+receta,graduacion vencida,cada cuanto,frecuencia,chequeo|Como guía general, un examen cada uno o dos años, o antes si notas cambios.
+llevar,necesito para,requisito|Lleva tus lentes actuales y tu última receta, si la tienes.
+dolor de cabeza,mareo,borros|Puede deberse a varias causas. No puedo diagnosticar; te recomiendo un examen, y un médico si persiste.`.split('\n').map(l=>{const[k,r]=l.split('|');return{k:k.split(','),r:r.split('~')}});
+const URG=/de repente|perdi la vision|no veo nada|destello|cortina|golpe en (el|un) ojo|quimico|cloro en|dolor fuerte|mucho dolor/;
+const ANIMO=[[/preocup|miedo|asust|nervios/,'Entiendo que te preocupe. '],[/molest|enojad|mal servicio|queja|pesimo/,'Lamento la molestia. '],[/urgente|rapido|apurad|ya mismo/,'Vamos rápido. ']];
+let tema=null;
+function saber(y){if(URG.test(y))return'Eso puede ser una urgencia. No esperes una cita: acude ahora a un centro de emergencias u oftalmólogo.';
+const pal=' '+y.replace(/[^a-z0-9ñ ]/g,' ').replace(/(.)\1{2,}/g,'$1')+' ';
+const top=TEMAS.map(t=>({t,p:t.k.reduce((a,k)=>a+(pal.includes(' '+k)?k.length:0),0)})).filter(v=>v.p).sort((a,b)=>b.p-a.p).slice(0,2);
+const animo=(ANIMO.find(([e])=>e.test(y))||[,''])[1];
+const di=t=>t.r[Math.random()*t.r.length|0];
+if(top.length){if(TEMAS.indexOf(top[0].t)>3)tema=top[0].t;return animo+top.map(v=>di(v.t)).join(' ')}
+if(tema&&/^(y eso|como asi|explica|repite|no entendi|mas)/.test(y))return'Te lo repito: '+tema.r[0];
+return animo?animo+'Cuéntame un poco más, o elige un servicio para agendar.':null}
+function pensar(t){const x=norm(t);
+if(paso===6){const c=futuras()[(+x.replace(/\D/g,''))-1];paso=0;if(c&&x.includes('cancelar')){D.citas=D.citas.filter(v=>v!==c);save();return'Cancelé esa cita. ¿Deseas agendar otra?'}return'De acuerdo. ¿Qué servicio quieres agendar?'}
+if(/empezar|reiniciar/.test(x)){paso=0;cita={};return'Empecemos de nuevo. ¿Qué servicio quieres?'}
+if(/mis citas|cancelar/.test(x)){cita={};const l=futuras();if(!l.length){paso=0;return'No tienes citas pendientes. ¿Quieres agendar una?'}paso=6;return'Tus citas:\n'+l.map((c,i)=>`${i+1}. ${c.serv}, ${corta(c.dia)}, ${h12(c.hora)}`).join('\n')}
+if(paso<3){const y=corregir(x),f=datos(y),n=Object.keys(f).length;
+if(!n||URG.test(y)){const r=saber(y);return r?r+'\n\n'+PREG[paso]:'No estoy seguro de haber entendido. Puedes decirme, por ejemplo: “examen el viernes a las 3”.\n\n'+PREG[paso]}
+Object.assign(cita,f);
+if(!cita.serv){paso=0;return'Anotado. '+PREG[0]}
+if(!cita.dia){paso=1;return`Perfecto, ${cita.serv.toLowerCase()}. ${PREG[1]}`}
+if(!libres().length){delete cita.dia;paso=1;return'Ese día está lleno. Prueba con otro.'}
+if(!cita.hora||ocupada(cita.hora)){const no=cita.hora?'Esa hora está ocupada. ':'';delete cita.hora;paso=2;return`${no}El ${larga(cita.dia)}. ${PREG[2]}`}
+paso=3;return`Tengo ${cita.serv.toLowerCase()} el ${larga(cita.dia)} a las ${h12(cita.hora)} ¿A nombre de quién?`}
+if(paso===3){cita.n=t;paso=4;return'¿Cuál es tu número de teléfono?'}
+if(paso===4){if(t.replace(/\D/g,'').length<10)return'Necesito un teléfono de al menos 10 dígitos.';cita.tel=t;paso=5;return`Revisa tu cita:\n${cita.serv}\n${larga(cita.dia)}, ${h12(cita.hora)}\n${cita.n}, ${cita.tel}`}
+if(/confirm|^si\b/.test(x)){D.citas.push({...cita,id:Date.now()});save();paso=0;cita={};return'¡Listo! Tu cita quedó agendada. Si necesitas otra, elige el servicio.'}
+return'Toca Confirmar o Empezar de nuevo.'}
+const abajo=()=>{if(location.hash==='#citas'){ver();scrollTo(0,1e6)}};
+function responder(t){if(escribe||!t.trim())return;chat.push(['yo',t.trim()]);escribe=true;abajo();setTimeout(()=>{chat.push(['bot',pensar(t.trim())]);escribe=false;abajo()},550)}
+function agenda(){return`<div class="chat"><div class="head">${av(1)}<div><b>Vico</b><br><small>Asistente de citas</small></div></div>${chat.map(([q,t])=>`<div class="msg ${q==='yo'?'yo':''}">${esc(t)}</div>`).join('')}${escribe?'<div class="msg puntos" aria-label="Escribiendo"><i></i><i></i><i></i></div>':`<div class="ops">${opciones().map(o=>`<button data-op="${o}">${o}</button>`).join('')}</div>`}</div>
+<form id="chat"><input name="t" aria-label="Mensaje" placeholder="Escribe un mensaje" autocomplete="off" required><button class="go" aria-label="Enviar">${I('M4 12l16-8-6 17-3-7z')}</button></form>`}
+const V={
+inicio:()=>`<form id="pub" class="card"><div class="head">${av()}<textarea id="txt" rows="1" aria-label="Nueva publicación" placeholder="¿Qué quieres compartir?"></textarea></div><div class="bar"><label class="file"><span>${CAM}Foto</span><input class="hid" type="file" id="img" accept="image/*"></label><button class="go">Publicar</button></div></form>`+D.posts.map(p=>`<article class="card"><div class="head">${av(p.optica)}<div><b>${p.optica?'Victor Lentes':esc(D.nom)}</b><br><small>${p.optica?'@victorlentes':'@'+esc(D.user)}</small></div></div><p>${esc(p.txt)}</p>${p.img?`<img src="${p.img}" alt="Imagen de la publicación">`:''}<div class="bar"><button data-like="${p.id}" class="like ${p.like?'on':''}" aria-pressed="${!!p.like}">${COR}Me gusta</button>${p.optica?'':`<button data-borrar="${p.id}" aria-label="Eliminar publicación">${BAS}</button>`}</div></article>`).join(''),
+citas:agenda,
+perfil:()=>{const faltan=Math.ceil((D.cambio+6048e5-Date.now())/864e5);return`<div class="card"><div class="port"><div class="cover" ${bg(D.portada)}></div><label class="cam">${CAM}Portada<input class="hid" type="file" data-foto="portada" accept="image/*"></label></div><label class="foto big av" ${bg(D.foto)} aria-label="Cambiar foto de perfil">${D.foto?'':esc(D.nom[0]||'?')}<i>${CAM}</i><input class="hid" type="file" data-foto="foto" accept="image/*"></label><h2>${esc(D.nom)}</h2><small>@${esc(D.user)}</small><p>${esc(D.bio)}</p><div class="stats"><div><b>${D.posts.filter(p=>!p.optica).length}</b>Publicaciones</div><div><b>${D.citas.length}</b>Citas</div></div></div>
+<details class="card"><summary>Editar perfil</summary><form id="per"><label for="nom">Nombre</label><input id="nom" value="${esc(D.nom)}" required maxlength="40"><label for="user">Nombre de usuario</label><input id="user" value="${esc(D.user)}" ${faltan>0?'disabled':''} pattern="[a-z0-9_.]{3,20}" title="3 a 20 minúsculas, números, punto o guion bajo"><small>${faltan>0?`Podrás cambiarlo en ${faltan} día(s).`:'Solo puedes cambiarlo una vez cada 7 días.'}</small><label for="bio">Descripción</label><textarea id="bio" maxlength="160">${esc(D.bio)}</textarea><button class="go">Guardar perfil</button></form></details>`}};
+function ver(){const h=location.hash.slice(1),k=V[h]?h:'inicio';m.innerHTML=(aviso?`<p class="card" role="status">${aviso}</p>`:'')+V[k]();aviso='';document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+k))}
+const foto=(f,max)=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(i.src);ok(c.toDataURL('image/jpeg',.75))};i.onerror=no;i.src=URL.createObjectURL(f)});
+m.onchange=async e=>{if(e.target.id==='img'){e.target.previousElementSibling.innerHTML=e.target.files[0]?I('M4 12l5 5L20 6')+'Foto lista':CAM+'Foto';return}const k=e.target.dataset.foto,f=e.target.files&&e.target.files[0];if(!k||!f)return;try{D[k]=await foto(f,k==='foto'?300:900);save()}catch(x){aviso='No pude abrir esa imagen. Prueba con otra.'}ver()};
+m.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.op)return responder(d.op);
+if((d.borrar||d.cancelar)&&!d.ok){d.ok=1;b.textContent='Confirmar';return}
+if(d.like){const p=D.posts.find(p=>p.id==d.like);p.like=!p.like}else if(d.borrar)D.posts=D.posts.filter(p=>p.id!=d.borrar);else if(d.cancelar)D.citas=D.citas.filter(c=>c.id!=d.cancelar);else return;save();ver()};
+m.onsubmit=async e=>{e.preventDefault();const f=e.target,q=s=>f.querySelector(s);
+if(f.id==='chat')return responder(q('input').value);
+if(f.id==='pub'){const txt=q('#txt').value.trim(),a=q('#img').files[0];let img='';if(a){try{img=await foto(a,900)}catch(x){aviso='No pude abrir esa imagen.';return ver()}}if(!txt&&!img)return;D.posts.unshift({id:Date.now(),txt,img})}
+else{D.nom=q('#nom').value.trim()||D.nom;D.bio=q('#bio').value;const u=q('#user');if(!u.disabled&&u.value&&u.value!==D.user){D.user=u.value;D.cambio=Date.now()}aviso='Perfil guardado.'}
+save();ver()};
+onhashchange=()=>{ver();scrollTo(0,location.hash==='#citas'?1e6:0);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)m.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:280,easing:'ease-out'})};ver();
+</script></body></html>
