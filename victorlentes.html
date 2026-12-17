@@ -130,11 +130,13 @@ const di=t=>t.r[Math.random()*t.r.length|0];
 if(top.length){if(TEMAS.indexOf(top[0].t)>3)tema=top[0].t;return animo+top.map(v=>di(v.t)).join(' ')}
 if(tema&&/^(y eso|como asi|explica|repite|no entendi|mas)/.test(y))return'Te lo repito: '+tema.r[0];
 return animo?animo+'Cuéntame un poco más, o elige un servicio para agendar.':null}
+const FIJO=/^(hola|buen[oa]s|gracias|adios|chao)\b|quien eres|ayuda/;
 function pensar(t){const x=norm(t);
 if(paso===6){const c=futuras()[(+x.replace(/\D/g,''))-1];paso=0;if(c&&x.includes('cancelar'))return{cancelar:c};return'De acuerdo. ¿Qué servicio quieres agendar?'}
 if(/empezar|reiniciar/.test(x)){paso=0;cita={};return'Empecemos de nuevo. ¿Qué servicio quieres?'}
 if(/mis citas|cancelar/.test(x)){cita={};const l=futuras();if(!l.length){paso=0;return'No tienes citas pendientes. ¿Quieres agendar una?'}paso=6;return{ver:l}}
 if(paso<3){const y=corregir(x),f=datos(y),n=Object.keys(f).length;
+if(!n&&/agend|\bcita\b|turno|reserv/.test(y)&&!URG.test(y))return'¡Claro! '+PREG[paso];
 if(!n||URG.test(y)){const r=saber(y);
 if(!URG.test(y)&&!FIJO.test(y))return{ia:t,resp:(r||'No pude responder ahora mismo.')+'\n\n'+PREG[paso]};return r?r+'\n\n'+PREG[paso]:'No estoy seguro de haber entendido. Puedes decirme, por ejemplo: “examen el viernes a las 3”.\n\n'+PREG[paso]}
 Object.assign(cita,f);
@@ -155,12 +157,13 @@ const jefe=()=>S&&S.rol!=='cliente';
 function sesion(v){S=v;P={};try{v?localStorage.setItem('vl3s',JSON.stringify(v)):localStorage.removeItem('vl3s')}catch(e){}chat=[INI];paso=0;cita={};if(v){D.nom=v.nombre;D.user=v.user;save()}}
 async function api(body){const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);
 try{const r=await fetch(IA,{method:'POST',headers:{'Content-Type':'application/json',...(S?{Authorization:'Bearer '+S.token}:{})},body:JSON.stringify(body),signal:c.signal});return await r.json()}finally{clearTimeout(t)}}
-function responder(t){t=t.trim();if(escribe||!t)return;const orden=jefe()&&paso===0&&!opciones().includes(t)&&!/mis citas|cancelar|empezar|reiniciar/.test(norm(t));chat.push(['yo',t]);escribe=true;abajo();setTimeout(async()=>{let r;
+function responder(t){t=t.trim();if(escribe||!t)return;const orden=jefe()&&paso===0&&!opciones().includes(t)&&!/mis citas|cancelar|empezar|reiniciar/.test(norm(t));chat.push(['yo',t]);escribe=true;abajo();setTimeout(async()=>{let r;try{
 if(orden){try{const a=await api({accion:'chat',texto:t,instruccion:true});r=a.respuesta||a.error}catch{r='No pude conectarme. No se guardó nada.'}}
 else{r=pensar(t);if(r.ia){const q=PREG[paso];try{const a=await api({accion:'chat',texto:r.ia});r=a.respuesta?a.respuesta+'\n\n'+q:r.resp}catch{r=r.resp}}}
 if(r.enviar){try{const a=await api({accion:'cita',...r.enviar});if(a.id){D.citas.push(a);save();paso=0;cita={};chat.push(['tk',a.id]);r='Este es tu ticket. OJO: tu cita TODAVÍA NO está confirmada. El dueño o un administrador debe aprobarla. Descarga el comprobante y vuelve a este chat para ver la respuesta.'}else{r=a.error||'No se pudo enviar.';if(/hora/.test(r)){paso=2;delete cita.hora}}}catch{r='No pude conectarme. La cita NO se envió. Toca Confirmar para reintentar.'}}
 else if(r.cancelar){const c=r.cancelar;try{const a=await api({accion:'cancelar',id:c.id,clave:c.clave});if(a.ok){c.estado='cancelada';save();r='Cancelé esa cita.'}else r=a.error}catch{r='No pude conectarme. La cita no se canceló.'}}
 else if(r.ver){r.ver.forEach(c=>chat.push(['tk',c.id]));r='Arriba están tus citas. Puedes cancelar una o volver.'}
+}catch(e){console.error(e);r='Algo falló. Escribe “empezar de nuevo”.'}
 chat.push(['bot',r]);escribe=false;abajo()},550)}
 let P={};
 const EST={pendiente:'PENDIENTE: aún NO confirmada',aprobada:'APROBADA: cita confirmada',rechazada:'RECHAZADA',cancelada:'CANCELADA'};
