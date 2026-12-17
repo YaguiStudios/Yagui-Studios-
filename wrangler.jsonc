@@ -2,5 +2,7 @@
   "name": "vico-bot",
   "main": "worker.js",
   "compatibility_date": "2026-12-01",
-  "ai": { "binding": "AI" }
+  "ai": { "binding": "AI" },
+  "durable_objects": { "bindings": [{ "name": "DATOS", "class_name": "Datos" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Datos"] }]
 }
