@@ -133,7 +133,8 @@ if(paso===6){const c=futuras()[(+x.replace(/\D/g,''))-1];paso=0;if(c&&x.includes
 if(/empezar|reiniciar/.test(x)){paso=0;cita={};return'Empecemos de nuevo. ¿Qué servicio quieres?'}
 if(/mis citas|cancelar/.test(x)){cita={};const l=futuras();if(!l.length){paso=0;return'No tienes citas pendientes. ¿Quieres agendar una?'}paso=6;return'Tus citas:\n'+l.map((c,i)=>`${i+1}. ${c.serv}, ${corta(c.dia)}, ${h12(c.hora)}`).join('\n')}
 if(paso<3){const y=corregir(x),f=datos(y),n=Object.keys(f).length;
-if(!n||URG.test(y)){const r=saber(y);return r?r+'\n\n'+PREG[paso]:'No estoy seguro de haber entendido. Puedes decirme, por ejemplo: “examen el viernes a las 3”.\n\n'+PREG[paso]}
+if(!n||URG.test(y)){const r=saber(y);
+if(!URG.test(y)&&!FIJO.test(y))return{ia:t,resp:(r||'No pude responder ahora mismo.')+'\n\n'+PREG[paso]};return r?r+'\n\n'+PREG[paso]:'No estoy seguro de haber entendido. Puedes decirme, por ejemplo: “examen el viernes a las 3”.\n\n'+PREG[paso]}
 Object.assign(cita,f);
 if(!cita.serv){paso=0;return'Anotado. '+PREG[0]}
 if(!cita.dia){paso=1;return`Perfecto, ${cita.serv.toLowerCase()}. ${PREG[1]}`}
@@ -145,7 +146,11 @@ if(paso===4){if(t.replace(/\D/g,'').length<10)return'Necesito un teléfono de al
 if(/confirm|^si\b/.test(x)){D.citas.push({...cita,id:Date.now()});save();paso=0;cita={};return'¡Listo! Tu cita quedó agendada. Si necesitas otra, elige el servicio.'}
 return'Toca Confirmar o Empezar de nuevo.'}
 const abajo=()=>{if(location.hash==='#citas'){ver();scrollTo(0,1e6)}};
-function responder(t){if(escribe||!t.trim())return;chat.push(['yo',t.trim()]);escribe=true;abajo();setTimeout(()=>{chat.push(['bot',pensar(t.trim())]);escribe=false;abajo()},550)}
+const IA='https://vico-bot.yaguistudios.workers.dev';
+const FIJO=/horario|abren|cierran|abierto|feriado|precio|cuesta|cuanto|vale|costo|barato|oferta|descuento|ubica|direccion|donde|queda|pago|tarjeta|transferencia|cuotas|seguro/;
+async function preguntar(texto){const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);
+try{const r=await fetch(IA,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({texto}),signal:c.signal});if(!r.ok)throw 0;return(await r.json()).respuesta}finally{clearTimeout(t)}}
+function responder(t){if(escribe||!t.trim())return;chat.push(['yo',t.trim()]);escribe=true;abajo();setTimeout(async()=>{let r=pensar(t.trim());if(r.ia){const q=PREG[paso];try{const a=await preguntar(r.ia);r=a?a+'\n\n'+q:r.resp}catch{r=r.resp}}chat.push(['bot',r]);escribe=false;abajo()},550)}
 function agenda(){return`<div class="chat"><div class="head">${av(1)}<div><b>Vico</b><br><small>Asistente de citas</small></div></div>${chat.map(([q,t])=>`<div class="msg ${q==='yo'?'yo':''}">${esc(t)}</div>`).join('')}${escribe?'<div class="msg puntos" aria-label="Escribiendo"><i></i><i></i><i></i></div>':`<div class="ops">${opciones().map(o=>`<button data-op="${o}">${o}</button>`).join('')}</div>`}</div>
 <form id="chat"><input name="t" aria-label="Mensaje" placeholder="Escribe un mensaje" autocomplete="off" required><button class="go" aria-label="Enviar">${I('M4 12l16-8-6 17-3-7z')}</button></form>`}
 const V={
