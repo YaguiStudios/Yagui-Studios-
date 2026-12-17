@@ -38,39 +38,21 @@ export class Datos extends DurableObject {
     return {token, user:u.user, nombre:u.nombre, rol:u.rol};
   }
 
+  async rolDe(token) {
+    try {
+      const uid = JSON.parse(atob(token.split(".")[1].replace(/-/g,"+").replace(/_/g,"/"))).user_id;
+      const r = await fetch(`https://victor-lentes-default-rtdb.firebaseio.com/roles/${uid}/rol.json?auth=${token}`);
+      const rol = r.ok ? await r.json() : null;
+      return rol ? {rol, user:uid} : null;
+    } catch { return null; }
+  }
+
   async atender(d, token) {
     const db = this.ctx.storage;
     const user = String(d.user || "").trim().toLowerCase();
     const clave = String(d.clave || "");
 
-    if (d.accion === "registro") {
-      const nombre = String(d.nombre || "").trim().slice(0,40);
-      if (!/^[a-z0-9_.]{3,20}$/.test(user)) return {error:"Usuario: 3 a 20 letras, números, punto o guion bajo."};
-      if (!nombre || clave.length < 8 || clave.length > 100) return {error:"Escribe tu nombre y una contraseña de 8 caracteres o más."};
-      if (await db.get("u:" + user)) return {error:"Ese usuario ya existe."};
-      let rol = "cliente";
-      if (d.codigo) {
-        if (await this.bloqueado("codigo")) return {error:"Demasiados intentos. Espera 15 minutos."};
-        if (!this.env.CODIGO_DUENO || d.codigo !== this.env.CODIGO_DUENO) { await this.fallo("codigo"); return {error:"Código de dueño incorrecto."}; }
-        rol = "dueño";
-      }
-      const sal = azar();
-      const u = {user, nombre, rol, sal, hash:await cifrar(clave, sal)};
-      await db.put("u:" + user, u);
-      return this.sesion(u);
-    }
-
-    if (d.accion === "entrar") {
-      if (await this.bloqueado(user)) return {error:"Demasiados intentos. Espera 15 minutos."};
-      const u = await db.get("u:" + user);
-      if (!u || u.hash !== await cifrar(clave.slice(0,100), u.sal)) { await this.fallo(user); return {error:"Usuario o contraseña incorrectos."}; }
-      await db.delete("f:" + user);
-      return this.sesion(u);
-    }
-
-    const s = token ? await db.get("t:" + token) : null;
-    const yo = s && s.exp > Date.now() ? await db.get("u:" + s.user) : null;
-    if (d.accion === "salir") { if (token) await db.delete("t:" + token); return {ok:true}; }
+    const yo = await this.rolDe(token);
 
     const jefazo = yo && (yo.rol === "dueño" || yo.rol === "admin");
     const hoy = new Date(Date.now() - 4*36e5).toISOString().slice(0,10);
@@ -129,14 +111,6 @@ export class Datos extends DurableObject {
         if (!x) return {respuesta:"No existe ese número. Escribe: ver memoria"};
         await db.put("info", info);
         return {respuesta:"Olvidado: " + x};
-      }
-      if ((m = texto.match(/^(quitar )?admin @?([a-z0-9_.]+)$/i))) {
-        if (yo.rol !== "dueño") return {respuesta:"Solo el dueño puede cambiar administradores."};
-        const u = await db.get("u:" + m[2].toLowerCase());
-        if (!u || u.rol === "dueño") return {respuesta:"No encontré una cuenta que pueda cambiar con ese usuario."};
-        u.rol = m[1] ? "cliente" : "admin";
-        await db.put("u:" + u.user, u);
-        return {respuesta:"@" + u.user + " ahora es " + u.rol + "."};
       }
       const pregunta = /[?¿]|^(qu[eé]|cu[aá]l|cu[aá]ndo|cu[aá]nto|d[oó]nde|c[oó]mo|a qu[eé]|tienen|hay|hola|buen[oa]s|gracias)(\s|$)/i.test(texto);
       if (!pregunta) {
