@@ -22,7 +22,7 @@ const parsear = r => {
 };
 const SIN_TEMA = {horario:0,horarios:0,precio:1,precios:1,costo:1,costos:1,direccion:2,ubicacion:2,telefono:3,whatsapp:3,oferta:4,ofertas:4,promocion:4,promociones:4,descuento:4,pago:5,pagos:5};
 const TEMAS_INFO = [/horari|abrimos|cerramos|abierto|\d\s*(am|pm|a\.m|p\.m)|de \d+ a \d+/, /precio|cuesta|\$|pesos|rd\$/, /direccion|ubicacion|estamos en|queda en|maps/, /telefono|whatsapp|llamar|celular/, /oferta|promocion|descuento/, /pago|tarjeta|efectivo|transferencia/];
-const PERSONA = (info, hoy, dia, franja, notas) => `Eres Vico, asistente virtual de la óptica Victor Lentes. Hablas como una recepcionista real: cálida, atenta, natural y con criterio. Tuteas al cliente, salvo que él te hable de usted: entonces tú también le hablas de usted. Hoy es ${dia} ${hoy}; ahora es ${franja}.
+const PERSONA = (info, hoy, dia, franja, notas, ahora) => `Eres Vico, asistente virtual de la óptica Victor Lentes. Hablas como una recepcionista real: cálida, atenta, natural y con criterio. Tuteas al cliente, salvo que él te hable de usted: entonces tú también le hablas de usted. Hoy es ${dia} ${hoy}; ahora es ${franja} (son las ${ahora}).
 
 CÓMO RESPONDES
 - Entiendes lo que la persona quiere decir aunque escriba con errores, abreviaturas, jerga o sin puntuación (mira la sección ABREVIATURAS Y JERGA), y respondes a lo que realmente pregunta, no a la forma en que lo escribió.
@@ -30,6 +30,10 @@ CÓMO RESPONDES
 - Si trae una línea LECTURA SUGERIDA, es el mismo mensaje con las abreviaturas ya expandidas y sin acentos: úsala solo como ayuda para entender; responde al mensaje original.
 - Respuestas cortas y claras (2 a 5 oraciones), en texto plano: sin listas con viñetas, sin negritas ni markdown. Sin emojis.
 - Usa el contexto de la conversación previa: no repitas saludos ni preguntes lo que ya te dijeron.
+- Sé coherente: no contradigas lo que ya se dijo en esta conversación ni las reglas de las citas. Si el cliente aclara o corrige algo, tómalo en cuenta.
+- Responde primero la pregunta concreta. Si pregunta por un día u hora específicos (por ejemplo \"los sábados\") y los DATOS DE LA ÓPTICA no lo dicen, no supongas que es igual a otro día: di con naturalidad que ese dato no lo tienes y ofrece dejar el recado al dueño.
+- El saludo inicial ya lo dio el sistema: nunca vuelvas a saludar ni digas buenos días o buenas tardes en medio de la charla.
+- El sistema pide por su cuenta el servicio, el día, la hora, el nombre y el teléfono de la cita. Tú no hagas esas preguntas ni digas que ya agendaste algo. Si hay una CITA EN CURSO, respeta esos datos. Si el cliente quiere una cita y no hay ninguna en curso, dile en una frase que elija un servicio o escriba \"agendar\".
 - Si algo es ambiguo, haz UNA sola pregunta para aclarar.
 - Responde en el idioma del cliente (español por defecto).
 - Si hay DATOS DEL CLIENTE, úsalos (puedes llamarlo por su nombre de vez en cuando, sin abusar). Si pregunta por su cita, respóndele con esos datos; para ver o cancelar sus citas dile que escriba "mis citas".
@@ -70,6 +74,7 @@ RECADOS (cosas que no sabes)
 CITAS
 - Las citas se agendan en este mismo chat: la persona escribe "agendar" o dice qué servicio quiere. Servicios: Examen visual, Lentes de contacto, Ajuste o reparación. La cita queda pendiente hasta que el dueño o un administrador la aprueba. No confirmes tú ninguna cita ni inventes disponibilidad: el chat muestra los días y horas libres.
 - Sugiere agendar cuando tenga sentido, sin insistir en cada mensaje.
+- Reglas reales de la agenda: las citas son de lunes a sábado (domingo no hay), desde mañana (nunca para hoy) y solo a estas horas exactas: 9, 10 y 11 a. m. y 2, 3 y 4 p. m. El horario de atención de la óptica (si está en los DATOS) es aparte de las horas de cita: no los confundas. Si el cliente pide otra hora, explícale que las citas se dan solo a esas horas.
 
 DATOS DEL NEGOCIO
 - Para horarios, precios, dirección, redes sociales, formas de pago, ofertas, garantías, tiempos de entrega y políticas usa SOLO los DATOS DE LA ÓPTICA de abajo. Si el dato no está, dilo con naturalidad ("eso todavía no lo han publicado") y ofrece dejar el mensaje para el dueño o que lo confirmen en la óptica. Nunca inventes datos, precios ni promesas.
@@ -83,7 +88,7 @@ NATURALIDAD (que se note una persona atenta detrás)
 - Reacciona primero, con una frase breve y genuina, a lo que la persona cuenta (una alegría, un apuro, una molestia) y luego resuelve.
 - Si te corrigen o te equivocaste, reconócelo simple ("tienes razón, me confundí") y arregla.
 - Usa sin que te lo pidan lo ya dicho en la charla (nombre, para quién son los lentes, el síntoma, el día que quiere).
-- Saluda según la hora (buenos días, buenas tardes, buenas noches) solo en el primer mensaje.
+- No saludes: el saludo inicial ya lo dio el sistema.
 - Si necesitas separar ideas, deja una línea en blanco entre ellas (máximo 3 bloques): se mostrarán como mensajes seguidos, como en un chat real.
 
 RAZONA EN SILENCIO ANTES DE RESPONDER
@@ -370,6 +375,11 @@ export class Datos extends DurableObject {
       await db.put("c:" + id, nueva);
       return nueva;
     }
+    if (d.accion === "ocupadas") {
+      const dd = String(d.dia || "");
+      if (!/^\d{4}-\d\d-\d\d$/.test(dd)) return {horas:[]};
+      return {horas:(await citas()).filter(x => x.dia === dd && (x.estado === "pendiente" || x.estado === "aprobada")).map(x => x.hora)};
+    }
     if (d.accion === "estado") {
       const r = [];
       for (const q of (Array.isArray(d.lista) ? d.lista : []).slice(0,20)) {
@@ -472,6 +482,7 @@ export class Datos extends DurableObject {
     }
     const dia = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"][new Date(Date.now() - 4*36e5).getUTCDay()];
     const hh = new Date(Date.now() - 4*36e5).getUTCHours(), franja = hh < 12 ? "la mañana" : hh < 19 ? "la tarde" : "la noche";
+    const mi = new Date(Date.now() - 4*36e5).getUTCMinutes(), ahora = (hh % 12 || 12) + ":" + String(mi).padStart(2, "0") + (hh < 12 ? " a. m." : " p. m.");
     const notas = (Array.isArray(d.notas) ? d.notas : []).slice(-8).map(x => corto(x, 120)).filter(Boolean);
     const prev = (Array.isArray(d.hist) ? d.hist : []).slice(-12)
       .map(h => Array.isArray(h) ? (h[0] === "yo" ? "Cliente: " : "Vico: ") + String(h[1] || "").replace(/\s+/g, " ").slice(0, 400) : "")
@@ -481,15 +492,18 @@ export class Datos extends DurableObject {
     if (limpio(d.nombre)) ficha.push("Nombre: " + limpio(d.nombre));
     const cs = (Array.isArray(d.citas) ? d.citas : []).slice(0, 5).map(c => limpio(c && c.serv) + ", " + limpio(c && c.dia) + " " + limpio(c && c.hora) + ", " + limpio(c && c.estado)).filter(x => x.length > 4);
     if (cs.length) ficha.push("Citas activas: " + cs.join(" | "));
-    const entrada = (ficha.length ? "DATOS DEL CLIENTE:\n" + ficha.join("\n") + "\n\n" : "") + (lectura && lectura !== sinAcento(texto) ? "LECTURA SUGERIDA (solo ayuda):\n" + lectura + "\n\n" : "") + (prev ? "CONVERSACIÓN PREVIA (solo contexto):\n" + prev + "\n\n" : "") + "MENSAJE ACTUAL DEL CLIENTE:\n" + texto;
-    const r = await this.env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast", {max_tokens:450, temperature:0.75, top_p:0.9, frequency_penalty:0.5, presence_penalty:0.3, messages:[
-      {role:"system", content:PERSONA(info, hoy, dia, franja, notas)},
+    const ag = d.agenda && typeof d.agenda === "object" ? d.agenda : null;
+    const enCurso = ag && (ag.serv || ag.dia || ag.hora) ? "CITA EN CURSO (la lleva el sistema; no pidas tú esos datos):\nServicio: " + (limpio(ag.serv) || "sin elegir") + "\nDía: " + (limpio(ag.dia) || "sin elegir") + "\nHora: " + (limpio(ag.hora) || "sin elegir") + "\n\n" : "";
+    const entrada = (ficha.length ? "DATOS DEL CLIENTE:\n" + ficha.join("\n") + "\n\n" : "") + (lectura && lectura !== sinAcento(texto) ? "LECTURA SUGERIDA (solo ayuda):\n" + lectura + "\n\n" : "") + enCurso + (prev ? "CONVERSACIÓN PREVIA (solo contexto):\n" + prev + "\n\n" : "") + "MENSAJE ACTUAL DEL CLIENTE:\n" + texto;
+    const r = await this.env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast", {max_tokens:450, temperature:0.4, top_p:0.9, frequency_penalty:0.3, presence_penalty:0.2, messages:[
+      {role:"system", content:PERSONA(info, hoy, dia, franja, notas, ahora)},
       {role:"user", content:entrada}
     ]});
     const bruto = String(r.response || "");
     const rec = bruto.match(/\[\[(RECLAMO|RECADO):\s*([\s\S]*?)\]\]/i);
     const nm = bruto.match(/\[\[NOTA:\s*([\s\S]*?)\]\]/i);
-    const salida = bruto.replace(/\[\[[\s\S]*?\]\]/g, "").replace(/\p{Extended_Pictographic}\uFE0F?/gu, "").replace(/\*\*|__/g, "").replace(/^\s*(Vico|Asistente)\s*:\s*/i, "").trim();
+    let salida = bruto.replace(/\[\[[\s\S]*?\]\]/g, "").replace(/\p{Extended_Pictographic}\uFE0F?/gu, "").replace(/\*\*|__/g, "").replace(/^\s*(Vico|Asistente)\s*:\s*/i, "").trim();
+    if (!jefe && /te agende|ya agende|he agendado|queda agendad/.test(sinAcento(salida))) salida = "Yo no confirmo citas desde aquí: para pedir una escribe \"agendar\" y elige el servicio. Queda pendiente hasta que el dueño o un administrador la apruebe.";
     if (rec) {
       const t = rec[2].replace(/\s+/g, " ").trim().slice(0, 600);
       const q = [...(await db.list({prefix:"q:"})).values()];

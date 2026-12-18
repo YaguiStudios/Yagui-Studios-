@@ -135,7 +135,8 @@ const larga=d=>fecha(d,{weekday:'long',day:'numeric',month:'long'});
 const dias=()=>{const a=[];for(let i=1;a.length<12;i++){const d=new Date();d.setDate(d.getDate()+i);if(d.getDay())a.push(iso(d))}return a};
 const h12=h=>{const n=+h.slice(0,2);return(n%12||12)+':00 '+(n<12?'a. m.':'p. m.')};
 const activa=c=>c.clave&&(c.estado==='pendiente'||c.estado==='aprobada');
-const ocupada=h=>D.citas.some(c=>activa(c)&&c.dia===cita.dia&&c.hora===h);
+const OC={};
+const ocupada=h=>D.citas.some(c=>activa(c)&&c.dia===cita.dia&&c.hora===h)||((OC[cita.dia]||{}).h||[]).includes(h);
 const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const INI=['bot','¡Hola! Soy Vico, el asistente de Victor Lentes. ¿Qué servicio quieres agendar?'];
 const INIJ=n=>['bot',`Buenas${n?', '+n.split(' ')[0]:''}. Estoy a sus órdenes. Escríbame con sus propias palabras: dígame qué hay que hacer, o pásame datos del negocio (horarios, precios, avisos) y yo me encargo de recordarlos.`];
@@ -183,11 +184,11 @@ if(!d.getDay())return{err:'Los domingos no hay citas. Elige otro día.'};
 if(sem>=0&&d.getDay()!==sem&&/\d/.test(sin))return{err:`El ${larga(iso(d))} no cae ${SEM[sem]}. Escribe solo la fecha que quieres.`};
 mesPend=null;return{dia:iso(d)}}
 function datos(x){const f={};
-const i=[/examen|revis.*(vista|ojos)|graduacion|consulta|veo (mal|borroso)|no veo/,/contacto|pupilentes/,/ajust|repar|rot[oa]|floj|torcid|se (me )?(rompio|partio)/].findIndex(r=>r.test(x));if(i>=0)f.serv=SERV[i][0];
+const i=[/examen|chequ|checar|chekeo|ver la vista|revis.*(vista|ojos)|graduacion|consulta|veo (mal|borroso)|no veo/,/contacto|pupilentes/,/ajust|repar|rot[oa]|floj|torcid|se (me )?(rompio|partio)/].findIndex(r=>r.test(x));if(i>=0)f.serv=SERV[i][0];
 const fe=leerFecha(x);if(fe.dia)f.dia=fe.dia;if(fe.err)f.err=fe.err;
 const sin=x.replace(/(por|en|de) la manana/g,' ').replace(new RegExp('\\b\\d{1,2}\\s*(de\\s+)?('+MS+')\\b|\\b('+MS+')\\s+\\d{1,2}\\b|\\b\\d{1,2}[\\/-]\\d{1,2}([\\/-]\\d{4})?\\b|\\b(el|dia) \\d{1,2}\\b','g'),' ');
 const h=sin.match(/a las? (\d{1,2})/)||sin.match(/\b(\d{1,2})(?::00)?\s*[ap]\.?\s?m/)||(paso===2&&sin.match(/(\d{1,2})/));
-if(/\b(\d{1,2}):(?!00)\d\d|\by (media|cuarto)\b/.test(x))f.err=f.err||'Las citas son en horas exactas: 9, 10, 11 a. m. y 2, 3, 4 p. m.';else if(h){let n=+h[1];if(n<8)n+=12;if([9,10,11,14,15,16].includes(n))f.hora=String(n).padStart(2,'0')+':00';else f.err=f.err||'A esa hora no hay citas. Disponibles: 9, 10, 11 a. m. y 2, 3, 4 p. m.'}return f}
+if(/\b(\d{1,2}):(?!00)\d\d|\by (media|cuarto)\b/.test(x))f.err=f.err||'Las citas son en horas exactas: 9, 10, 11 a. m. y 2, 3, 4 p. m.';else if(h){let n=+h[1];if(n<8)n+=12;if([9,10,11,14,15,16].includes(n))f.hora=String(n).padStart(2,'0')+':00';else f.err=f.err||'Las citas se dan a las 9, 10 y 11 a. m. y a las 2, 3 y 4 p. m. ¿Cuál prefieres?'}return f}
 const TEMAS=`hola,buenas,buenos dias,saludos,klk,que tal,hey,wey|¡Hola! Qué gusto saludarte.~¡Buenas! Aquí estoy para ayudarte.~¡Hola! Cuéntame en qué te ayudo.
 gracias,agradec,te pasaste,excelente,genial,perfecto|¡Con gusto!~Para eso estoy.~¡Me alegra ayudarte!
 adios,chao,hasta luego,nos vemos,bye|¡Hasta luego! Cuida tu vista.~¡Que te vaya muy bien!
@@ -250,7 +251,7 @@ if(tema&&/^(y eso|como asi|explica|repite|no entendi|mas)/.test(y))return'Te lo 
 return animo?animo+'Cuéntame un poco más, o elige un servicio para agendar.':null}
 const FIJO=/^(hola|buen[oa]s( (dias|tardes|noches))?|gracias|muchas gracias|adios|chao|quien eres|ayuda)[\s!.?]*$/;
 const CAMBIO=new RegExp('(\\d{1,2} (de )?|\\b(de|para|en) )('+MS+')\\b|\\b(lunes|martes|miercoles|jueves|viernes|sabado|manana)\\b|a las \\d|\\d{1,2}\\/\\d{1,2}|cambi');
-function avanzar(){if(!cita.serv){paso=0;return'Anotado. '+PREG[0]}
+function avanzar(){if(!cita.serv){paso=0;const k=[cita.dia&&'el '+larga(cita.dia),cita.hora&&'a las '+h12(cita.hora)].filter(Boolean).join(' ');return(k?`Perfecto, ${k}. `:'Claro. ')+PREG[0]}
 if(!cita.dia){paso=1;return`Perfecto, ${cita.serv.toLowerCase()}. ${PREG[1]}`}
 if(!libres().length){delete cita.dia;paso=1;return'Ese día está lleno. Prueba con otro.'}
 if(!cita.hora||ocupada(cita.hora)){const no=cita.hora?'Esa hora está ocupada. ':'';delete cita.hora;paso=2;return`${no}El ${larga(cita.dia)}. ${PREG[2]}`}
@@ -290,7 +291,7 @@ const ab={ene:'enero',feb:'febrero',mar:'marzo',abr:'abril',may:'mayo',jun:'juni
 return x.replace(/\b(\d{1,2}) (?:de )?(ene|feb|mar|abr|may|jun|jul|ago|sept|sep|set|oct|nov|dic)\b\.?/g,(_,n,m)=>n+' de '+ab[m])}
 const SI=/^(si+|sip|claro( que si)?|dale|ok(ey|ay)?|va|vale|correcto|confirmo|confirmar?|confirmalo|ta bien|esta bien|ta to|todo bien|perfecto|listo|de una|asi mismo|👍)[\s.!,]*(por favor)?[\s.!]*$/;
 function pensar(t){const x=jerga(norm(t));
-const duda=/[?¿]/.test(t)||/^(cuanto|que |donde|cuando|como|tienen|abren|hay |por que|cual)/.test(x);
+const duda=/[?¿]/.test(t)||/^(cuanto|que |donde|cuando|como|tienen|abren|hay |por que|cual)/.test(x)||/\b(a que hora|que hora|abren|abre|cierran|cierra|abierto|abiertos|horario|atienden|atiende|cuanto|cuesta|donde|cuando|cual|cuales|quien|por que|porque|tienen|tiene|hay)\b/.test(x);
 if((paso===3||paso===4)&&URG.test(x))return saber(x)+'\n\n'+PREGX[paso];
 if((paso===3||paso===4)&&duda)return{ia:t};
 if(paso===6){const c=futuras()[(+x.replace(/\D/g,''))-1];paso=0;if(c&&x.includes('cancelar'))return{cancelar:c};return'De acuerdo. ¿Qué servicio quieres agendar?'}
@@ -305,6 +306,9 @@ if(f.dia||f.hora){Object.assign(cita,f);return avanzar()}
 if(/fecha|dia/.test(x)){delete cita.dia;delete cita.hora;paso=1;return PREG[1]}
 if(/hora/.test(x)){delete cita.hora;return avanzar()}}
 if(paso<3){let y=corregir(x);
+const af=/^(si+|sip|claro|dale|ok|okey|va|vale|correcto)\b[\s,.!]*/;
+if(af.test(y)){if(!cita.serv){const u=[...chat].reverse().find(v=>v[0]==='bot'),k=u?SERV.findIndex(s=>norm(String(u[1])).includes(norm(s[0]))):-1;if(k>=0)cita.serv=SERV[k][0]}
+const r=y.replace(af,'');if(r.trim())y=r;else if(cita.serv)return avanzar()}
 if(paso===0&&/^[123]$/.test(y)){cita.serv=SERV[y-1][0];return avanzar()}
 if(/\bhoy\b/.test(y)&&!duda&&(paso>0||/cita|agend|examen/.test(y))){const f=datos(y);if(f.serv)cita.serv=f.serv;paso=cita.serv?1:0;return'Las citas son a partir de mañana. '+PREG[paso]}
 if(cita.serv&&/cuanto antes|lo antes posible|lo mas pronto|el primer dia|cualquier dia/.test(y)){cita.dia=dias()[0];return avanzar()}
@@ -334,15 +338,16 @@ function sesion(v){S=v;P={};chat=[v&&v.rol!=='cliente'?INIJ(v.nombre):INI];paso=
 async function api(body){const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);
 try{const tk=auth.currentUser?await auth.currentUser.getIdToken():'';const r=await fetch(IA,{method:'POST',headers:{'Content-Type':'application/json',...(tk?{Authorization:'Bearer '+tk}:{})},body:JSON.stringify(body),signal:c.signal});return await r.json()}finally{clearTimeout(t)}}
 async function eliminar(pw,p){if(!S||S.rol==='dueño')return;try{const u=auth.currentUser;await reauthenticateWithCredential(u,EmailAuthProvider.credential(u.email,pw));const w={['usernames/'+S.user]:null,['users/'+S.uid]:null,['perfil/'+S.uid]:null};if(S.rol==='admin')w['roles/'+S.uid]=null;for(const k in LIKES)if(LIKES[k]&&LIKES[k][S.uid])w['likes/'+k+'/'+S.uid]=null;await update(ref(db),w);await deleteUser(u);aviso='Cuenta eliminada.';location.hash='#inicio'}catch(x){p.textContent=/invalid|wrong|credential/.test(x.code||'')?'Contraseña incorrecta.':'No se pudo eliminar la cuenta.'}}
+async function refrescar(r){if(typeof r!=='string'||!cita.dia||paso<1||paso>5)return r;const o=OC[cita.dia];if(!o||Date.now()-o.t>6e4){try{const a=await api({accion:'ocupadas',dia:cita.dia});OC[cita.dia]={t:Date.now(),h:Array.isArray(a.horas)?a.horas:[]}}catch{return r}}return(cita.hora&&ocupada(cita.hora))||!libres().length?avanzar():r}
 const PREGX={3:'Para seguir con tu cita, ¿a nombre de quién?',4:'Para seguir con tu cita, ¿cuál es tu número de teléfono?'};
 const SENS=/molest|queja|reclam|mal servicio|pesim|dolor|duele|mareo|ardor|irrit|problema|garantia|devol|estafa|robo|enga/;
 const NK=()=>'vln_'+(S?S.user:'anon');const notas=()=>{try{const a=JSON.parse(localStorage.getItem(NK()));return Array.isArray(a)?a.slice(-8):[]}catch(e){return[]}};const guardarNota=n=>{n=String(n).trim().slice(0,120);if(n.length<4)return;const a=notas();if(a.some(x=>norm(x)===norm(n)))return;a.push(n);try{localStorage.setItem(NK(),JSON.stringify(a.slice(-8)))}catch(e){}};
-const ctx8=()=>({notas:notas(),nombre:S&&S.nombre||'',citas:futuras().map(c=>({serv:c.serv,dia:c.dia,hora:c.hora,estado:c.estado}))});
+const ctx8=()=>({agenda:{serv:cita.serv||'',dia:cita.dia?larga(cita.dia):'',hora:cita.hora?h12(cita.hora):''},notas:notas(),nombre:S&&S.nombre||'',citas:futuras().map(c=>({serv:c.serv,dia:c.dia,hora:c.hora,estado:c.estado}))});
 const hist8=()=>chat.filter(v=>v[0]==='yo'||v[0]==='bot').slice(-9,-1).map(v=>[v[0],String(v[1]).slice(0,400)]);
 function responder(t){t=t.trim();if(escribe||!t)return;const orden=jefe()&&paso===0&&!/^(agendar|quiero (una )?cita)/.test(norm(t));chat.push(['yo',t]);escribe=true;abajo();setTimeout(async()=>{let r,viaIA=false;try{
 if(orden){try{const a=await api({accion:'chat',texto:t,instruccion:true,lectura:jerga(norm(t)),hist:hist8(),...ctx8()});r=a.respuesta||a.error}catch{r='Disculpe, jefe, no pude conectarme. No se hizo ningún cambio.'}}
-else{r=pensar(t);if(r.ia){viaIA=true;const loc=r.resp,q=paso?(PREG[paso]||PREGX[paso]||''):'',cola=a=>(!q||/[?¿]\s*$/.test(a)||SENS.test(norm(t)))?'':'\n\n'+q,falla=()=>loc||('Ahora mismo no puedo responder eso. Inténtalo de nuevo en unos minutos.'+(q?'\n\n'+q:''));try{const a=await api({accion:'chat',texto:r.ia,lectura:jerga(norm(r.ia)),hist:hist8(),...ctx8()});if(a.nota)guardarNota(a.nota);r=a.respuesta?a.respuesta+cola(a.respuesta):falla()}catch{r=falla()}}}
-if(r.enviar){try{const a=await api({accion:'cita',...r.enviar});if(a.id){D.citas.push({...a,emitido:Date.now()});save();paso=0;cita={};chat.push(['tk',a.id]);r='Este es tu ticket. OJO: tu cita TODAVÍA NO está confirmada. El dueño o un administrador debe aprobarla. Descarga el comprobante y vuelve a este chat para ver la respuesta.'}else{r=a.error||'No se pudo enviar.';if(/hora/.test(r)){paso=2;delete cita.hora}}}catch{r='No pude conectarme. La cita NO se envió. Toca Confirmar para reintentar.'}}
+else{r=await refrescar(pensar(t));if(r.ia){viaIA=true;const loc=r.resp,q=paso?(PREG[paso]||PREGX[paso]||''):'',cola=a=>(!q||/[?¿]\s*$/.test(a)||SENS.test(norm(t)))?'':'\n\n'+q,falla=()=>loc||('Ahora mismo no puedo responder eso. Inténtalo de nuevo en unos minutos.'+(q?'\n\n'+q:''));try{const a=await api({accion:'chat',texto:r.ia,lectura:jerga(norm(r.ia)),hist:hist8(),...ctx8()});if(a.nota)guardarNota(a.nota);r=a.respuesta?a.respuesta+cola(a.respuesta):falla()}catch{r=falla()}}}
+if(r.enviar){try{const a=await api({accion:'cita',...r.enviar});if(a.id){D.citas.push({...a,emitido:Date.now()});save();paso=0;cita={};chat.push(['tk',a.id]);r='Este es tu ticket. OJO: tu cita TODAVÍA NO está confirmada. El dueño o un administrador debe aprobarla. Descarga el comprobante y vuelve a este chat para ver la respuesta.'}else{r=a.error||'No se pudo enviar.';if(/hora/.test(r)){paso=2;delete cita.hora;delete OC[cita.dia]}}}catch{r='No pude conectarme. La cita NO se envió. Toca Confirmar para reintentar.'}}
 else if(r.cancelar){const c=r.cancelar;try{const a=await api({accion:'cancelar',id:c.id,clave:c.clave});if(a.ok){c.estado='cancelada';save();r='Cancelé esa cita.'}else r=a.error}catch{r='No pude conectarme. La cita no se canceló.'}}
 else if(r.ver){r.ver.forEach(c=>chat.push(['tk',c.id]));r='Arriba están tus citas. Puedes cancelar una o volver.'}
 }catch(e){console.error(e);r='Algo falló. Escribe “empezar de nuevo”.'}
