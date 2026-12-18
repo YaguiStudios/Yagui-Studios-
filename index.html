@@ -56,6 +56,39 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0 0 12px;padd
 .corte{height:9px;background:linear-gradient(135deg,#fff 50%,transparent 50%) 0 0/12px 9px repeat-x,linear-gradient(-135deg,#fff 50%,transparent 50%) 0 0/12px 9px repeat-x}
 .tk .ac{display:flex;gap:8px;margin-top:8px}.tk .ac button{flex:1}
 .msg a:not(.acc),article p a:not(.acc){color:var(--lk);text-decoration:underline;word-break:break-all}.msg.yo a:not(.acc){color:#0b3a8f}.msg.yo .acc{background:#fff}.acc{display:inline-block;background:var(--v);color:#06351d!important;text-decoration:none!important;padding:5px 12px;border-radius:14px;margin:6px 6px 0 0;font-weight:600;font-size:.9rem}
+/* ===== Estética colorida ===== */
+:root{--v:#12b886;--vt:#0b7a5a;--g1:#0b8f6a;--g2:#0aa3b5;--g3:#6d5efc;--kv:#0b8f6a;--k1:#e5484d;--k2:#c97500;--k3:#6d4ce6;--k4:#0b7fc7;--s:#ecf7f2;--c:#fff;--bg1:#d5f3e5;--bg2:#f4fbf8;--l:#dcebe4;--sh:0 6px 20px #0b7a5a22}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--v:#2dd4a0;--vt:#5fe0b2;--kv:#5fe0b2;--k1:#ff8a8a;--k2:#ffc15a;--k3:#a999ff;--k4:#5cc4ff;--s:#1a2a24;--c:#13211b;--bg1:#07130e;--bg2:#0a1a14;--l:#223a30;--sh:0 6px 20px #0007}}
+:root[data-theme="dark"]{--v:#2dd4a0;--vt:#5fe0b2;--kv:#5fe0b2;--k1:#ff8a8a;--k2:#ffc15a;--k3:#a999ff;--k4:#5cc4ff;--s:#1a2a24;--c:#13211b;--bg1:#07130e;--bg2:#0a1a14;--l:#223a30;--sh:0 6px 20px #0007}
+body{background:linear-gradient(180deg,var(--bg1),var(--bg2) 340px) fixed var(--bg2)}
+body::before{background:var(--g1)}
+header{background:linear-gradient(120deg,var(--g1),var(--g2) 60%,var(--g3));color:#fff;border:0;border-radius:0 0 24px 24px;padding:12px 18px;box-shadow:var(--sh)}
+header svg{width:38px;height:38px;padding:7px;border-radius:13px;background:#ffffff2e;color:#fff}
+main{padding:14px 0 90px}
+.card{margin:0 12px 12px;padding:16px;border:0;border-radius:22px;background:var(--c);box-shadow:var(--sh);overflow:hidden}
+.port{margin:-16px -16px 0}.cover{height:150px;background-image:linear-gradient(120deg,var(--g1),var(--g2) 50%,var(--k3))}
+.cam{background:#0008;backdrop-filter:blur(6px)}
+.av{background-color:var(--v);box-shadow:0 0 0 2px var(--c),0 0 0 4px var(--k3)}
+.av:not([style]){background-image:linear-gradient(135deg,var(--g1),var(--g2));color:#fff}
+.big{box-shadow:0 0 0 3px var(--k2)}
+button{transition:transform .15s,opacity .15s}button:active{transform:scale(.96)}
+button.go,button.on{background:linear-gradient(120deg,var(--g1),var(--g2));color:#fff;box-shadow:0 4px 12px #0b8f6a55}
+.bar .file{color:var(--k4)}button.like.on{color:var(--k1)}
+.stats b{color:var(--kv);font-size:1.15rem}summary{color:var(--vt);font-weight:700}
+input:focus,textarea:focus{outline:2px solid var(--g2)}
+nav{border:0;border-radius:24px 24px 0 0;box-shadow:0 -6px 24px #0b7a5a26;padding-top:6px}
+nav a.on{color:var(--vt)}nav a.on svg{background:linear-gradient(120deg,var(--g1),var(--g2));color:#fff;stroke-width:2.2;width:50px;height:30px;padding:4px;border-radius:15px}
+.chat .head{background:var(--c);padding:10px 12px;border-radius:18px;box-shadow:var(--sh)}
+.msg{background:var(--c);box-shadow:0 2px 8px #0b7a5a1a;border-radius:18px 18px 18px 6px}
+.msg.yo{background:linear-gradient(120deg,var(--g1),var(--g2));color:#fff;border-radius:18px 18px 6px 18px}
+.msg.yo a:not(.acc){color:#fff}.msg.yo .acc{background:#fff;color:var(--vt)!important}
+.msg.puntos{background:var(--c)}.puntos i{background:var(--g2)}
+.ops button{--k:var(--kv);border:1.5px solid color-mix(in srgb,var(--k) 45%,transparent);background:color-mix(in srgb,var(--k) 12%,var(--c));color:var(--k);font-weight:600}
+.ops button:nth-child(4n+2){--k:var(--k4)}.ops button:nth-child(4n+3){--k:var(--k3)}.ops button:nth-child(4n){--k:var(--k2)}.ops button:nth-child(8n+5){--k:var(--k1)}
+#chat{background:linear-gradient(transparent,var(--bg2) 55%)}#chat input{background:var(--c);box-shadow:var(--sh);padding-left:16px}
+#chat button{background:linear-gradient(120deg,var(--g1),var(--g2));color:#fff}
+.acc{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(120deg,var(--g1),var(--g2));color:#fff!important}.acc .ic{width:16px;height:16px}
+.tk{filter:drop-shadow(0 4px 12px #0b7a5a40)}
 </style></head><body>
 <header><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="14" r="4"/><circle cx="18" cy="14" r="4"/><path d="M10 13q2-2 4 0M2 14l2-7M22 14l-2-7"/></svg>Victor Lentes</header><main id="m"></main>
 <nav><a href="#inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Inicio</a><a href="#citas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Citas</a><a href="#perfil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-8 15-8 16 0"/></svg>Perfil</a></nav>
@@ -69,6 +102,7 @@ let POSTS=[],LIKES={},reg=false;
 const m=document.getElementById('m');
 const I=p=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>`;
 const CAM=I('M3 8h4l2-3h6l2 3h4v12H3zM12 10a3.5 3.5 0 100 7 3.5 3.5 0 000-7'),COR=I('M12 20C-4 10 6-1 12 7c6-8 16 3 0 13z'),BAS=I('M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14');
+const PINP='M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11zM12 12.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5',CHATP='M4 5h16v11H9l-5 4z',CARP='M5 16v-5l2-5h10l2 5v5M3 16h18M7 16v2M17 16v2';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 
 const PAIS='1';/* código de país para WhatsApp si el número no trae + (1 = RD/EE.UU.) */
@@ -76,17 +110,17 @@ function enlazar(t){
 const g=[],put=h=>'\u0000'+(g.push(h)-1)+'\u0000',A='target="_blank" rel="noopener noreferrer"';
 let s=esc(t),mapa=false;
 s=s.replace(/https?:\/\/[^\s<]+/gi,m=>{const p=m.match(/[.,!?)\]]+$/),u=p?m.slice(0,-p[0].length):m,r=p?p[0]:'';
-if(/google\.[a-z.]+\/maps|maps\.app\.goo\.gl|goo\.gl\/maps|waze\.com|maps\.apple\.com/i.test(u)){mapa=true;return put(`<a class="acc" href="${u}" ${A}>📍 Abrir en el mapa</a>`)+r}
+if(/google\.[a-z.]+\/maps|maps\.app\.goo\.gl|goo\.gl\/maps|waze\.com|maps\.apple\.com/i.test(u)){mapa=true;return put(`<a class="acc" href="${u}" ${A}>${I(PINP)}Abrir en el mapa</a>`)+r}
 return put(`<a href="${u}" ${A}>${u}</a>`)+r});
 s=s.replace(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g,m=>put(`<a href="mailto:${m}">${m}</a>`));
 s=s.replace(/(?<![\d\w])\+?\d[\d\s().-]{8,}\d(?!\d)/g,m=>{const d=m.replace(/\D/g,'');
 if(d.length<10||d.length>15||/^(19|20)\d\d-\d\d-\d\d/.test(m))return m;
 const wa=m.trim()[0]==='+'||d.length>10?d:PAIS+d;
-return put(`<a href="tel:${m.trim()[0]==='+'?'+':''}${d}">${m}</a> <a class="acc" href="https://wa.me/${wa}" ${A}>💬 WhatsApp</a>`)});
+return put(`<a href="tel:${m.trim()[0]==='+'?'+':''}${d}">${m}</a> <a class="acc" href="https://wa.me/${wa}" ${A}>${I(CHATP)}WhatsApp</a>`)});
 s=s.replace(/\u0000(\d+)\u0000/g,(_,i)=>g[i]);
 if(!mapa){const m=t.match(/(?:direcci[oó]n|ubicaci[oó]n)[^:\n]{0,30}:\s*([^\n]{6,120})/i)||t.match(/(?:estamos|queda|ubicados)\s+en\s+([^\n]{6,100})/i);
 if(m){const q=encodeURIComponent(m[1].replace(/[.\s]+$/,''));
-s+=`\n<a class="acc" href="https://www.google.com/maps/search/?api=1&query=${q}" ${A}>📍 Google Maps</a><a class="acc" href="https://waze.com/ul?q=${q}&navigate=yes" ${A}>🚗 Waze</a>`}}
+s+=`\n<a class="acc" href="https://www.google.com/maps/search/?api=1&query=${q}" ${A}>${I(PINP)}Google Maps</a><a class="acc" href="https://waze.com/ul?q=${q}&navigate=yes" ${A}>${I(CARP)}Waze</a>`}}
 return s}
 let D={nom:'Tu nombre',user:'usuario',bio:'',foto:'',portada:'',cambio:0,posts:[{id:1,optica:1,txt:'¡Bienvenidos a Victor Lentes! Aquí encontrarás novedades y consejos para cuidar tu vista.',like:false}],citas:[]};
 try{D=Object.assign(D,JSON.parse(localStorage.getItem('vl3')))}catch(e){}
@@ -276,7 +310,7 @@ if(/\bhoy\b/.test(y)&&!duda&&(paso>0||/cita|agend|examen/.test(y))){const f=dato
 if(cita.serv&&/cuanto antes|lo antes posible|lo mas pronto|el primer dia|cualquier dia/.test(y)){cita.dia=dias()[0];return avanzar()}
 if(paso===2&&!/\d/.test(y)&&/tarde|temprano|tempranito|manana/.test(y)){const tarde=/tarde/.test(y),l=libres().filter(h=>(h>'12')===tarde);if(l.length)return`En la ${tarde?'tarde':'mañana'} tengo: ${l.map(h12).join(', ')} ¿Cuál prefieres?`}
 if(URG.test(y))return saber(y);
-if(FIJO.test(y))return saber(y)+'\n\n'+PREG[paso];
+if(FIJO.test(y))return{ia:t,resp:saber(y)+'\n\n'+PREG[paso]};
 if(duda&&!/agend|\bcita\b|turno|reserv|quiero|puedo ir/.test(y))return{ia:t,resp:(saber(y)||'No pude responder ahora mismo.')+'\n\n'+PREG[paso]};
 const f=datos(y),err=f.err;delete f.err;
 Object.assign(cita,f);
@@ -302,16 +336,17 @@ try{const tk=auth.currentUser?await auth.currentUser.getIdToken():'';const r=awa
 async function eliminar(pw,p){if(!S||S.rol==='dueño')return;try{const u=auth.currentUser;await reauthenticateWithCredential(u,EmailAuthProvider.credential(u.email,pw));const w={['usernames/'+S.user]:null,['users/'+S.uid]:null,['perfil/'+S.uid]:null};if(S.rol==='admin')w['roles/'+S.uid]=null;for(const k in LIKES)if(LIKES[k]&&LIKES[k][S.uid])w['likes/'+k+'/'+S.uid]=null;await update(ref(db),w);await deleteUser(u);aviso='Cuenta eliminada.';location.hash='#inicio'}catch(x){p.textContent=/invalid|wrong|credential/.test(x.code||'')?'Contraseña incorrecta.':'No se pudo eliminar la cuenta.'}}
 const PREGX={3:'Para seguir con tu cita, ¿a nombre de quién?',4:'Para seguir con tu cita, ¿cuál es tu número de teléfono?'};
 const SENS=/molest|queja|reclam|mal servicio|pesim|dolor|duele|mareo|ardor|irrit|problema|garantia|devol|estafa|robo|enga/;
-const ctx8=()=>({nombre:S&&S.nombre||'',citas:futuras().map(c=>({serv:c.serv,dia:c.dia,hora:c.hora,estado:c.estado}))});
+const NK=()=>'vln_'+(S?S.user:'anon');const notas=()=>{try{const a=JSON.parse(localStorage.getItem(NK()));return Array.isArray(a)?a.slice(-8):[]}catch(e){return[]}};const guardarNota=n=>{n=String(n).trim().slice(0,120);if(n.length<4)return;const a=notas();if(a.some(x=>norm(x)===norm(n)))return;a.push(n);try{localStorage.setItem(NK(),JSON.stringify(a.slice(-8)))}catch(e){}};
+const ctx8=()=>({notas:notas(),nombre:S&&S.nombre||'',citas:futuras().map(c=>({serv:c.serv,dia:c.dia,hora:c.hora,estado:c.estado}))});
 const hist8=()=>chat.filter(v=>v[0]==='yo'||v[0]==='bot').slice(-9,-1).map(v=>[v[0],String(v[1]).slice(0,400)]);
-function responder(t){t=t.trim();if(escribe||!t)return;const orden=jefe()&&paso===0&&!/^(agendar|quiero (una )?cita)/.test(norm(t));chat.push(['yo',t]);escribe=true;abajo();setTimeout(async()=>{let r;try{
+function responder(t){t=t.trim();if(escribe||!t)return;const orden=jefe()&&paso===0&&!/^(agendar|quiero (una )?cita)/.test(norm(t));chat.push(['yo',t]);escribe=true;abajo();setTimeout(async()=>{let r,viaIA=false;try{
 if(orden){try{const a=await api({accion:'chat',texto:t,instruccion:true,lectura:jerga(norm(t)),hist:hist8(),...ctx8()});r=a.respuesta||a.error}catch{r='Disculpe, jefe, no pude conectarme. No se hizo ningún cambio.'}}
-else{r=pensar(t);if(r.ia){const loc=r.resp,q=paso?(PREG[paso]||PREGX[paso]||''):'',cola=a=>(!q||/[?¿]\s*$/.test(a)||SENS.test(norm(t)))?'':'\n\n'+q,falla=()=>loc||('Ahora mismo no puedo responder eso. Inténtalo de nuevo en unos minutos.'+(q?'\n\n'+q:''));try{const a=await api({accion:'chat',texto:r.ia,lectura:jerga(norm(r.ia)),hist:hist8(),...ctx8()});r=a.respuesta?a.respuesta+cola(a.respuesta):falla()}catch{r=falla()}}}
+else{r=pensar(t);if(r.ia){viaIA=true;const loc=r.resp,q=paso?(PREG[paso]||PREGX[paso]||''):'',cola=a=>(!q||/[?¿]\s*$/.test(a)||SENS.test(norm(t)))?'':'\n\n'+q,falla=()=>loc||('Ahora mismo no puedo responder eso. Inténtalo de nuevo en unos minutos.'+(q?'\n\n'+q:''));try{const a=await api({accion:'chat',texto:r.ia,lectura:jerga(norm(r.ia)),hist:hist8(),...ctx8()});if(a.nota)guardarNota(a.nota);r=a.respuesta?a.respuesta+cola(a.respuesta):falla()}catch{r=falla()}}}
 if(r.enviar){try{const a=await api({accion:'cita',...r.enviar});if(a.id){D.citas.push({...a,emitido:Date.now()});save();paso=0;cita={};chat.push(['tk',a.id]);r='Este es tu ticket. OJO: tu cita TODAVÍA NO está confirmada. El dueño o un administrador debe aprobarla. Descarga el comprobante y vuelve a este chat para ver la respuesta.'}else{r=a.error||'No se pudo enviar.';if(/hora/.test(r)){paso=2;delete cita.hora}}}catch{r='No pude conectarme. La cita NO se envió. Toca Confirmar para reintentar.'}}
 else if(r.cancelar){const c=r.cancelar;try{const a=await api({accion:'cancelar',id:c.id,clave:c.clave});if(a.ok){c.estado='cancelada';save();r='Cancelé esa cita.'}else r=a.error}catch{r='No pude conectarme. La cita no se canceló.'}}
 else if(r.ver){r.ver.forEach(c=>chat.push(['tk',c.id]));r='Arriba están tus citas. Puedes cancelar una o volver.'}
 }catch(e){console.error(e);r='Algo falló. Escribe “empezar de nuevo”.'}
-chat.push(['bot',r]);escribe=false;abajo();if(orden)setTimeout(revisar,400)},550)}
+let sp=viaIA&&typeof r==='string'?r.split(/\n{2,}/).map(s=>s.trim()).filter(Boolean):[r];if(sp.length>3)sp=[sp[0],sp[1],sp.slice(2).join('\n\n')];if(!sp.length)sp=[r];for(let i=0;i<sp.length;i++){if(i){abajo();await new Promise(z=>setTimeout(z,600+Math.min(sp[i].length*14,1400)))}chat.push(['bot',sp[i]])}escribe=false;abajo();if(orden)setTimeout(revisar,400)},550)}
 let P={};
 const EST={pendiente:'PENDIENTE: aún NO confirmada',aprobada:'APROBADA: cita confirmada',rechazada:'RECHAZADA',cancelada:'CANCELADA'};
 const lineas=c=>[['Servicio',c.serv],['Fecha',larga(c.dia)],['Hora',h12(c.hora)],['Nombre',c.n],['Teléfono',c.tel]];
